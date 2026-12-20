@@ -1,0 +1,10 @@
+{
+  "plat_id": "nh_lan_500_2016_nonconforming",
+  "baseline_note": "2016 Lan 500 interim baseline (Decision D20)",
+  "evidence": {
+    "survey_class": "U",
+    "traverse_misclosure_ratio": 6200,
+    "local_accuracy_95_reported": false,
+    "bearing_basis_type": "gps"
+  }
+}

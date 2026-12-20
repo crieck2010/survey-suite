@@ -1,0 +1,8 @@
+{
+  "fixture_id": "t6_06",
+  "kind": "clean",
+  "narrative": "Elapsed run steps verified: {{steps}}.",
+  "engine_values": {
+    "steps": "14"
+  }
+}

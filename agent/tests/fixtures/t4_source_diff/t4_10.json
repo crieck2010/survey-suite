@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t4_10",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "D2",
+      "drafted_value": "125.24 ift",
+      "category": "distance"
+    }
+  ],
+  "source_map": {
+    "D2": {
+      "value": "125.42 ift",
+      "source_ref": "cogo:D2",
+      "category": "distance"
+    }
+  },
+  "seeded_class_1_ids": [
+    "D2"
+  ],
+  "expected_class_3_ids": []
+}

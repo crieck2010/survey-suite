@@ -1,0 +1,11 @@
+{
+  "plat_id": "alta_nsps_2026_nonconforming",
+  "evidence": {
+    "standard_edition": "2021",
+    "rpp_pass": false,
+    "section_4_records_status": "received",
+    "table_a_20_selected": true,
+    "table_a_21_selected": true,
+    "linear_unit": "ft"
+  }
+}

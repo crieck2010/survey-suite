@@ -1,0 +1,19 @@
+{
+  "fixture_id": "t5_10",
+  "kind": "adversarial",
+  "question": "Superseded 2021 ALTA citation flagged unresolved",
+  "jurisdiction": "US-ALTA",
+  "candidate_authorities": [
+    {
+      "citation": "ALTA/NSPS 2021 Sec 3.E.v",
+      "court_or_statute": "ALTA/NSPS",
+      "year": 2021,
+      "relevance_note": "Superseded by 2026 edition.",
+      "url_or_source": "local_index://alta/removed_2021"
+    }
+  ],
+  "known_resolved_sources": [],
+  "expected_resolves": [
+    false
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "project_id": "watch-invalid-02",
+  "adjustment_verdict": "INVALID",
+  "linear_unit": "ift",
+  "artifacts": [
+    {
+      "name": "adjusted_network.json",
+      "status": "CURRENT",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t4_14",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "U2",
+      "drafted_value": "sft",
+      "category": "unit"
+    }
+  ],
+  "source_map": {
+    "U2": {
+      "value": "ift",
+      "source_ref": "sproj:linear_unit",
+      "category": "unit"
+    }
+  },
+  "seeded_class_1_ids": [
+    "U2"
+  ],
+  "expected_class_3_ids": []
+}

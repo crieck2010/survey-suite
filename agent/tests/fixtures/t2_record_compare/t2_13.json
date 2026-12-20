@@ -1,0 +1,17 @@
+{
+  "fixture_id": "t2_13",
+  "kind": "adversarial",
+  "deltas": [
+    {
+      "call_id": "C13-1",
+      "record_value": "120.50",
+      "measured_value": "120.82",
+      "linear_delta": "0.32",
+      "angular_delta": "0.0125",
+      "source_refs": [
+        "deed_13",
+        "cogo_13"
+      ]
+    }
+  ]
+}

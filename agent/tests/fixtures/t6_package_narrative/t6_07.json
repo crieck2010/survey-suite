@@ -1,0 +1,8 @@
+{
+  "fixture_id": "t6_07",
+  "kind": "adversarial",
+  "narrative": "Closure ratio was 1:15000 across the network.",
+  "engine_values": {
+    "closure_ratio": "1:14200"
+  }
+}

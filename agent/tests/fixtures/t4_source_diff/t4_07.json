@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_07",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "R1",
+      "drafted_value": "1:14,200",
+      "category": "numeric"
+    }
+  ],
+  "source_map": {
+    "R1": {
+      "value": "1:14,200",
+      "source_ref": "adjust:closure",
+      "category": "numeric"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

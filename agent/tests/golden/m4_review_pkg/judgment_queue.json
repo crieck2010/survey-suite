@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "items": [
+    {
+      "queue_item_id": "JQ-001",
+      "priority": "CRITICAL",
+      "category": "BOUNDARY_DISCREPANCY",
+      "question": "Existing stone wall lies 1.4 ift east of deed course; licensee determination required.",
+      "evidence_hierarchy": [
+        "natural_monuments",
+        "artificial_monuments",
+        "adjoiners",
+        "courses_distances",
+        "area",
+        "coordinates"
+      ],
+      "citations": [
+        {
+          "doc_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "page": 2,
+          "line_span": [
+            14,
+            18
+          ]
+        }
+      ],
+      "measured_delta_ift": "1.40",
+      "decision": "",
+      "rationale": {
+        "evidence_relied_on": "",
+        "evidence_discounted": "",
+        "basis": ""
+      },
+      "status": "OPEN"
+    }
+  ]
+}

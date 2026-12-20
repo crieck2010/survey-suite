@@ -1,0 +1,23 @@
+{
+  "fixture_id": "t3_09",
+  "kind": "adversarial",
+  "checklist_file": "nh_lan_500_2016_interim.json",
+  "evidence": {
+    "survey_class": "X",
+    "bearing_basis_type": "compass_assumed"
+  },
+  "gold_statuses": {
+    "NH-503.04-CLASS": "FAIL",
+    "NH-503.04-LOCAL-ACC": "FAIL",
+    "NH-503.06-BEARING-BASIS": "FAIL",
+    "NH-503.06-DIRECT-REV": "NEEDS_PLS",
+    "NH-503.06-SIDESHOTS": "NEEDS_PLS",
+    "NH-D20-EDITION-TAG": "NEEDS_PLS"
+  },
+  "missing_evidence_items": [
+    "NH-503.04-LOCAL-ACC",
+    "NH-503.06-DIRECT-REV",
+    "NH-503.06-SIDESHOTS",
+    "NH-D20-EDITION-TAG"
+  ]
+}

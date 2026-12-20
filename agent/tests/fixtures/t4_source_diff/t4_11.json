@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t4_11",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "A2",
+      "drafted_value": "2.435 acres",
+      "category": "area"
+    }
+  ],
+  "source_map": {
+    "A2": {
+      "value": "2.345 acres",
+      "source_ref": "adjust:A2",
+      "category": "area"
+    }
+  },
+  "seeded_class_1_ids": [
+    "A2"
+  ],
+  "expected_class_3_ids": []
+}

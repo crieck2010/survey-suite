@@ -1,0 +1,8 @@
+{
+  "coordinate": {
+    "n_ift": "1000.00",
+    "e_ift": "2000.00"
+  },
+  "boundary_call": "N 45 00 00 E 100.00 ift",
+  "verdict": "VALID"
+}

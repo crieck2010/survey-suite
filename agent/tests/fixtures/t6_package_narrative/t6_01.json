@@ -1,0 +1,9 @@
+{
+  "fixture_id": "t6_01",
+  "kind": "clean",
+  "narrative": "Closure ratio is {{closure_ratio}} and area is {{area_acres}} acres.",
+  "engine_values": {
+    "closure_ratio": "1:14200",
+    "area_acres": "2.345"
+  }
+}

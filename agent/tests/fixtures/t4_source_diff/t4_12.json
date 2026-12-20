@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t4_12",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "C2",
+      "drafted_value": "N 450132.45 E 1020304.56",
+      "category": "coordinate"
+    }
+  ],
+  "source_map": {
+    "C2": {
+      "value": "N 450123.45 E 1020304.56",
+      "source_ref": "adjust:P2",
+      "category": "coordinate"
+    }
+  },
+  "seeded_class_1_ids": [
+    "C2"
+  ],
+  "expected_class_3_ids": []
+}

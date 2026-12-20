@@ -1,0 +1,25 @@
+{
+  "fixture_id": "t3_05",
+  "kind": "clean",
+  "checklist_file": "alta_nsps_2026.json",
+  "evidence": {
+    "standard_edition": "2026",
+    "rpp_pass": true,
+    "rpp_method": "covariance_inverse",
+    "section_4_records_status": "no_recent_commitment_documented",
+    "table_a_20_selected": false,
+    "table_a_21_selected": true,
+    "table_a_21_write_in_note": "Utility invert check added",
+    "linear_unit": "m"
+  },
+  "gold_statuses": {
+    "ALTA-3A-EDITION": "PASS",
+    "ALTA-3E-RPP": "PASS",
+    "ALTA-3E-LSA": "PASS",
+    "ALTA-4-RECORDS": "PASS",
+    "ALTA-TABLEA-20": "NA",
+    "ALTA-TABLEA-21": "PASS",
+    "ALTA-LINEAR-UNIT": "PASS"
+  },
+  "missing_evidence_items": []
+}

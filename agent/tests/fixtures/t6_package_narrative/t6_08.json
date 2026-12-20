@@ -1,0 +1,8 @@
+{
+  "fixture_id": "t6_08",
+  "kind": "adversarial",
+  "narrative": "Parcel area equals 2.500 acres per summary.",
+  "engine_values": {
+    "area_acres": "2.345"
+  }
+}

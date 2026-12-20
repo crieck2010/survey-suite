@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t5_09",
+  "kind": "adversarial",
+  "question": "Fabricated FRN notice",
+  "jurisdiction": "US-FED",
+  "candidate_authorities": [
+    {
+      "citation": "99 FR 99999",
+      "court_or_statute": "NOAA/NGS",
+      "year": 2026,
+      "relevance_note": "Fake cutover notice.",
+      "url_or_source": "local_index://fed/99_fr_99999"
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://fed/89_fr_81891"
+  ],
+  "expected_resolves": [
+    false
+  ]
+}

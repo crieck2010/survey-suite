@@ -1,0 +1,8 @@
+{
+  "base_station": {
+    "station_id": "AUTO-01",
+    "n_m": "4765100.000",
+    "e_m": "345600.000",
+    "h_ellipsoidal_m": "15.000"
+  }
+}

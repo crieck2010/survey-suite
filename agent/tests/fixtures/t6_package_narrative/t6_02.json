@@ -1,0 +1,8 @@
+{
+  "fixture_id": "t6_02",
+  "kind": "clean",
+  "narrative": "Total traverse stations checked: {{station_count}}.",
+  "engine_values": {
+    "station_count": "12"
+  }
+}

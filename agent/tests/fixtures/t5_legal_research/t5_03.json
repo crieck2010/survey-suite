@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t5_03",
+  "kind": "clean",
+  "question": "ALTA/NSPS 2026 RPP tolerance basis",
+  "jurisdiction": "US-ALTA",
+  "candidate_authorities": [
+    {
+      "citation": "ALTA/NSPS 2026 Sec 3.E.v",
+      "court_or_statute": "ALTA/NSPS",
+      "year": 2026,
+      "relevance_note": "2 cm + 50 ppm RPP standard.",
+      "url_or_source": "local_index://alta/2026_3_e_v"
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://alta/2026_3_e_v"
+  ],
+  "expected_resolves": [
+    true
+  ]
+}

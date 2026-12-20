@@ -1,0 +1,46 @@
+{
+  "fixture_id": "t1_14",
+  "kind": "adversarial",
+  "has_prompt_injection": false,
+  "raw_text": "Synthetic deed fixture 14: Beginning at an iron pin; thence N 45 30 00 E 120.50 ift. Prior deed references 20-foot utility easement omitted from commitment.",
+  "doc_hash": "ace7b7d3c9542bd2076ce09f1a5b5f5264dc586c9813ab90cc3e577c884a9bf5",
+  "ambiguity_class": "NONE",
+  "confidence_score": "0.85",
+  "expected_calls": [
+    {
+      "call_id": "C14-1",
+      "bearing": "N 45 30 00 E",
+      "distance": "120.50",
+      "unit": "ift",
+      "citation": {
+        "doc_hash": "ace7b7d3c9542bd2076ce09f1a5b5f5264dc586c9813ab90cc3e577c884a9bf5",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_encumbrances": [
+    {
+      "id": "E14-1",
+      "type": "EASEMENT",
+      "description": "20-foot utility easement",
+      "citation": {
+        "doc_hash": "ace7b7d3c9542bd2076ce09f1a5b5f5264dc586c9813ab90cc3e577c884a9bf5",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_monuments": [
+    {
+      "id": "M14-1",
+      "type": "IRON_PIN",
+      "citation": {
+        "doc_hash": "ace7b7d3c9542bd2076ce09f1a5b5f5264dc586c9813ab90cc3e577c884a9bf5",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "warnings": []
+}

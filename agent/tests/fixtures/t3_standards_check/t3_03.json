@@ -1,0 +1,25 @@
+{
+  "fixture_id": "t3_03",
+  "kind": "clean",
+  "checklist_file": "nh_lan_500_2016_interim.json",
+  "evidence": {
+    "survey_class": "F",
+    "traverse_misclosure_ratio": 450,
+    "local_accuracy_95_reported": true,
+    "controlling_sideshots_minimized": true,
+    "bearing_basis_type": "astronomic",
+    "nh_edition_label": "2016_interim_baseline"
+  },
+  "gold_statuses": {
+    "NH-503.04-CLASS": "PASS",
+    "NH-503.04-CLOSURE-U": "NA",
+    "NH-503.04-CLOSURE-R": "NA",
+    "NH-503.04-CLOSURE-F": "PASS",
+    "NH-503.04-LOCAL-ACC": "PASS",
+    "NH-503.06-DIRECT-REV": "NA",
+    "NH-503.06-SIDESHOTS": "PASS",
+    "NH-503.06-BEARING-BASIS": "PASS",
+    "NH-D20-EDITION-TAG": "PASS"
+  },
+  "missing_evidence_items": []
+}

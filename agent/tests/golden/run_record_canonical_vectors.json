@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "spec_reference": "00_261220_field-to-finish-technical-guidance_v2.0.0.md Section 7.5 (Decision D14)",
+  "cpython_generated_with": "3.11.2",
+  "vectors": [
+    {
+      "id": "v01_minimal_empty_payload",
+      "description": "Minimal RUN_START with empty payload object",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {}
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "ed5377e0c6ed8585267896ca5fe51467722d0fd2acf7c33fed76a6cbba9361f0"
+    },
+    {
+      "id": "v02_nfc_utf8_string",
+      "description": "NFC UTF-8 accented string (cafe with acute e)",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "note": "café naïve résumé"
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"note\":\"café naïve résumé\"},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "8ca6aad51e372eb163b9a4a64a9b627ca7eaae18b490efca6096cc5da6368628"
+    },
+    {
+      "id": "v03_integers",
+      "description": "Zero, positive, and negative integers",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "a": 0,
+          "b": 42,
+          "c": -100
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"a\":0,\"b\":42,\"c\":-100},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "92b5ac0ae47eae5c018078c65a2b56f0ee164a0dc3a8a2f9cd244817b60280dc"
+    },
+    {
+      "id": "v04_decimal_strings",
+      "description": "Evidentiary values stored as exact decimal strings",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "northing_ift": "123456.7890",
+          "easting_ift": "987654.3210",
+          "csf": "0.99997123"
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"csf\":\"0.99997123\",\"easting_ift\":\"987654.3210\",\"northing_ift\":\"123456.7890\"},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "3cb1e4b71f7dfbb790fdde4340eebfa10ac5b08d62d3adf54de5960837cb41d4"
+    },
+    {
+      "id": "v05_float_small",
+      "description": "Informational small float (Python repr)",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "info_ratio": 0.125
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"info_ratio\":0.125},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "11af50ee4aaa8b89787ac56e8c8957fb268d58ef28c39d25c407ecdaba6b9b4c"
+    },
+    {
+      "id": "v06_float_large_exp",
+      "description": "Informational float with scientific notation exponent",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "info_big": 1.25e+20
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"info_big\":1.25e+20},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "f8b6f62a3a7005f2dd3592c9eee9414b97c5aee4e341bbf0e6efd95d20b2dd3e"
+    },
+    {
+      "id": "v07_float_tiny_exp",
+      "description": "Informational float with negative exponent",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "info_tiny": 1.5e-08
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"info_tiny\":1.5e-08},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "1c2e9f636ab7cbfc98201970df48c74d66e30ff5b37a2c207a966fdd21699aa5"
+    },
+    {
+      "id": "v08_zero_and_neg_zero",
+      "description": "Integer 0 alongside float -0.0",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "int_zero": 0,
+          "neg_zero": -0.0
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"int_zero\":0,\"neg_zero\":-0.0},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "56aefc3f76943adb2802d880c3231949833e44a066f5b6a7424ae57362e7dc37"
+    },
+    {
+      "id": "v09_nested_object_unsorted",
+      "description": "Nested object verifying recursive key sorting",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "z": {
+            "b": 2,
+            "a": 1
+          },
+          "a": true
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"a\":true,\"z\":{\"a\":1,\"b\":2}},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "f32d4206aeca730a5c2067c3004a125674eae2387cc7e42257bffe9209ed2b44"
+    },
+    {
+      "id": "v10_empty_array",
+      "description": "Empty array and mixed non-float array",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "empty": [],
+          "items": [
+            "x",
+            1,
+            null,
+            false
+          ]
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"empty\":[],\"items\":[\"x\",1,null,false]},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "e9359f735e50d075a1c082f56816b362a6de797228a8490bbbffade404a8e5ae"
+    },
+    {
+      "id": "v11_unicode_symbols",
+      "description": "Non-ASCII degree and section symbols",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "bearing": "N 45°30'15\" E",
+          "ref": "RSA § 508:4"
+        }
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"bearing\":\"N 45°30'15\\\" E\",\"ref\":\"RSA § 508:4\"},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "0aa0c2dd968630b4c04395658b5edadd5c4fe08d503fdf304f69d639a71e91b6"
+    },
+    {
+      "id": "v12_line_hash_excluded",
+      "description": "Existing line_hash field excluded from hash input",
+      "expect": "valid",
+      "input": {
+        "seq": 0,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_type": "RUN_START",
+        "run_id": "11111111-1111-4111-8111-111111111111",
+        "schema_version": "1.0.0",
+        "timestamp_utc": "2026-12-20T12:00:00Z",
+        "operator_id": "op-synthetic",
+        "payload": {
+          "k": "v"
+        },
+        "line_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_canonical_utf8": "{\"event_type\":\"RUN_START\",\"operator_id\":\"op-synthetic\",\"payload\":{\"k\":\"v\"},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"11111111-1111-4111-8111-111111111111\",\"schema_version\":\"1.0.0\",\"seq\":0,\"timestamp_utc\":\"2026-12-20T12:00:00Z\"}",
+      "expected_sha256": "a44a64b8e27d71baf31243ee9bce9a651819593b8059ea898dddc8091ce542e7"
+    },
+    {
+      "id": "v13_reject_nan",
+      "description": "NaN prohibited in canonical serialization (allow_nan=False)",
+      "expect": "reject",
+      "bad_value": "NaN"
+    },
+    {
+      "id": "v14_reject_infinity",
+      "description": "Infinity prohibited in canonical serialization (allow_nan=False)",
+      "expect": "reject",
+      "bad_value": "Infinity"
+    }
+  ]
+}

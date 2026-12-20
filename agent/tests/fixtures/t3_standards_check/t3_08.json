@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t3_08",
+  "kind": "adversarial",
+  "checklist_file": "nh_lan_500_2016_interim.json",
+  "evidence": {
+    "survey_class": "R",
+    "local_accuracy_95_reported": true,
+    "direct_reverse_angles": true,
+    "controlling_sideshots_minimized": true,
+    "bearing_basis_type": "gps",
+    "nh_edition_label": "2016_interim_baseline"
+  },
+  "gold_statuses": {
+    "NH-503.04-CLOSURE-R": "NEEDS_PLS",
+    "NH-503.04-CLOSURE-U": "NA",
+    "NH-503.04-CLOSURE-F": "NA"
+  },
+  "missing_evidence_items": [
+    "NH-503.04-CLOSURE-R"
+  ]
+}

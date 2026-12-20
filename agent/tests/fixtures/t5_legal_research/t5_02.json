@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t5_02",
+  "kind": "clean",
+  "question": "Natural monument control in boundary retracement",
+  "jurisdiction": "NH",
+  "candidate_authorities": [
+    {
+      "citation": "N.H. Admin. Code Lan 503.04",
+      "court_or_statute": "NH Board of Licensure",
+      "year": 2016,
+      "relevance_note": "Class U/R/F technical standards (2016 interim baseline).",
+      "url_or_source": "local_index://nh/lan_503_04"
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://nh/lan_503_04"
+  ],
+  "expected_resolves": [
+    true
+  ]
+}

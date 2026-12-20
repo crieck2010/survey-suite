@@ -1,0 +1,9 @@
+{
+  "report_type": "OPUS_STATIC",
+  "station_id": "BASE-01",
+  "frame": "NAD83(2011)",
+  "epoch": 2010.0,
+  "n_m": "4765123.452",
+  "e_m": "345678.898",
+  "h_ellipsoidal_m": "12.344"
+}

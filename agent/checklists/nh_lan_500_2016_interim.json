@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "checklist_id": "nh_lan_500_2016_interim",
+  "checklist_version": "0.3.0",
+  "jurisdiction": "NH",
+  "authority": "New Hampshire Board of Licensure for Land Surveyors",
+  "standard_name": "N.H. Admin. Code \u00a7 Lan 500 (2016 interim baseline)",
+  "standard_edition": "2016_interim_baseline",
+  "rule_document": "#12031",
+  "effective_date": "2016-11-01",
+  "listed_expiration": "2026-11-01",
+  "interim_baseline": true,
+  "decision_ref": "D20",
+  "baseline_label": "2016 Lan 500 interim baseline (Decision D20)",
+  "holdover_note": "Encoded from 2016 rule #12031 as the labeled interim fixture baseline per Decision D20. Stamped reliance requires the final adopted 2026 Lan 500 text or a recorded RSA 541-A:14-a, I holdover determination in the project manifest.",
+  "items": [
+    {
+      "item_id": "NH-503.04-CLASS",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.04 Table 500.1",
+      "title": "Survey classification declared (U, R, or F)",
+      "evidence_key": "survey_class",
+      "rule_type": "enum_required",
+      "allowed_values": [
+        "U",
+        "R",
+        "F"
+      ],
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "NH-503.04-CLOSURE-U",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.04 Table 500.1 (U)",
+      "title": "Urban traverse unadjusted linear misclosure <= 1:10,000",
+      "evidence_key": "traverse_misclosure_ratio",
+      "rule_type": "min_ratio_for_class",
+      "applies_to_class": "U",
+      "min_denominator": 10000,
+      "required": false,
+      "missing_status": "NEEDS_PLS"
+    },
+    {
+      "item_id": "NH-503.04-CLOSURE-R",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.04 Table 500.1 (R)",
+      "title": "Rural traverse unadjusted linear misclosure <= 1:5,000",
+      "evidence_key": "traverse_misclosure_ratio",
+      "rule_type": "min_ratio_for_class",
+      "applies_to_class": "R",
+      "min_denominator": 5000,
+      "required": false,
+      "missing_status": "NEEDS_PLS"
+    },
+    {
+      "item_id": "NH-503.04-CLOSURE-F",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.04 Table 500.1 (F)",
+      "title": "Farmland/woodlots traverse unadjusted linear misclosure <= 1:300",
+      "evidence_key": "traverse_misclosure_ratio",
+      "rule_type": "min_ratio_for_class",
+      "applies_to_class": "F",
+      "min_denominator": 300,
+      "required": false,
+      "missing_status": "NEEDS_PLS"
+    },
+    {
+      "item_id": "NH-503.04-LOCAL-ACC",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.04 Table 500.1 (Local Accuracy 95%)",
+      "title": "Directly occupied corner Local Accuracy at 95% confidence reported (F-class typo 1.3:00 verify tag active)",
+      "evidence_key": "local_accuracy_95_reported",
+      "rule_type": "bool_true",
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "NH-503.06-DIRECT-REV",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.06",
+      "title": "Repeated angle measurements in direct and reverse positions (except class F)",
+      "evidence_key": "direct_reverse_angles",
+      "rule_type": "bool_true_except_class_f",
+      "required": true,
+      "missing_status": "NEEDS_PLS"
+    },
+    {
+      "item_id": "NH-503.06-SIDESHOTS",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.06",
+      "title": "Sideshots to controlling monumentation minimized",
+      "evidence_key": "controlling_sideshots_minimized",
+      "rule_type": "bool_true",
+      "required": true,
+      "missing_status": "NEEDS_PLS"
+    },
+    {
+      "item_id": "NH-503.06-BEARING-BASIS",
+      "rule_citation": "N.H. Admin. Code \u00a7 Lan 503.06",
+      "title": "Bearing basis stated from astronomic, GPS, or geodetic monuments",
+      "evidence_key": "bearing_basis_type",
+      "rule_type": "enum_required",
+      "allowed_values": [
+        "astronomic",
+        "gps",
+        "geodetic_monument"
+      ],
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "NH-D20-EDITION-TAG",
+      "rule_citation": "Spec Section 3.2 / Decision D20",
+      "title": "2016 interim baseline label recorded; stamped reliance gated on adopted 2026 text or RSA 541-A:14-a holdover",
+      "evidence_key": "nh_edition_label",
+      "rule_type": "non_empty_str",
+      "required": true,
+      "missing_status": "NEEDS_PLS"
+    }
+  ]
+}

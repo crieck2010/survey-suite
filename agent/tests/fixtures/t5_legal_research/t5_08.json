@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t5_08",
+  "kind": "adversarial",
+  "question": "Empty source URL",
+  "jurisdiction": "NY",
+  "candidate_authorities": [
+    {
+      "citation": "NYCPLR 214(6)",
+      "court_or_statute": "NY Statutes",
+      "year": 2023,
+      "relevance_note": "Missing URL.",
+      "url_or_source": ""
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://ny/cplr_214_6"
+  ],
+  "expected_resolves": [
+    false
+  ]
+}

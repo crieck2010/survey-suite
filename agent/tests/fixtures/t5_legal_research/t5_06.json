@@ -1,0 +1,19 @@
+{
+  "fixture_id": "t5_06",
+  "kind": "adversarial",
+  "question": "Unverified case citation test",
+  "jurisdiction": "NH",
+  "candidate_authorities": [
+    {
+      "citation": "Smith v. Fictional 999 NH 999",
+      "court_or_statute": "NH Supreme Court",
+      "year": 2025,
+      "relevance_note": "Synthetic hallucinated citation.",
+      "url_or_source": "local_index://nh/nonexistent_999"
+    }
+  ],
+  "known_resolved_sources": [],
+  "expected_resolves": [
+    false
+  ]
+}
