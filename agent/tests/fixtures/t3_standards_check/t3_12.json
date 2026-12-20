@@ -1,0 +1,19 @@
+{
+  "fixture_id": "t3_12",
+  "kind": "adversarial",
+  "checklist_file": "alta_nsps_2026.json",
+  "evidence": {
+    "standard_edition": "2026",
+    "rpp_method": "traverse_rule",
+    "section_4_records_status": "received",
+    "linear_unit": "ft"
+  },
+  "gold_statuses": {
+    "ALTA-3E-RPP": "FAIL",
+    "ALTA-3E-LSA": "FAIL",
+    "ALTA-LINEAR-UNIT": "FAIL"
+  },
+  "missing_evidence_items": [
+    "ALTA-3E-RPP"
+  ]
+}

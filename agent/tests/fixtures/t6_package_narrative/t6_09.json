@@ -1,0 +1,8 @@
+{
+  "fixture_id": "t6_09",
+  "kind": "adversarial",
+  "narrative": "Checked {{station_count}} stations and found 3 minor notes.",
+  "engine_values": {
+    "station_count": "12"
+  }
+}

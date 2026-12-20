@@ -1,0 +1,32 @@
+{
+  "fixture_id": "t4_15",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "NOTE1",
+      "drafted_value": "See Sheet Two",
+      "category": "label_text"
+    },
+    {
+      "label_id": "D3",
+      "drafted_value": "88.09 ift",
+      "category": "distance"
+    }
+  ],
+  "source_map": {
+    "NOTE1": {
+      "value": "See Sheet 2",
+      "source_ref": "draft:note1",
+      "category": "label_text"
+    },
+    "D3": {
+      "value": "88.90 ift",
+      "source_ref": "cogo:D3",
+      "category": "distance"
+    }
+  },
+  "seeded_class_1_ids": [
+    "D3"
+  ],
+  "expected_class_3_ids": []
+}

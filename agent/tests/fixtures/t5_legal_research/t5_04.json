@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t5_04",
+  "kind": "clean",
+  "question": "US Survey Foot deprecation effective date",
+  "jurisdiction": "US-FED",
+  "candidate_authorities": [
+    {
+      "citation": "85 FR 62698",
+      "court_or_statute": "NIST/NOAA",
+      "year": 2020,
+      "relevance_note": "Deprecates US Survey Foot after Dec 31, 2022.",
+      "url_or_source": "local_index://fed/85_fr_62698"
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://fed/85_fr_62698"
+  ],
+  "expected_resolves": [
+    true
+  ]
+}

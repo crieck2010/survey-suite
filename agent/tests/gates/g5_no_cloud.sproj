@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "00000000-0000-4000-8000-000000000005",
+  "display_name": "synthetic-g5-no-cloud",
+  "created_utc": "2026-12-20T00:00:00Z",
+  "jurisdiction": "NH",
+  "crs": {
+    "epsg_or_wkt2": "EPSG:3437",
+    "frame": "NAD83(2011)",
+    "epoch": 2010.0,
+    "linear_unit": "ift",
+    "combined_scale_factor": 0.99997
+  },
+  "vertical_datum": {
+    "posture": "metadata_only",
+    "orthometric_suppressed": true,
+    "geoid_model": null
+  },
+  "checklists": [],
+  "code_set_ref": {
+    "path": "config/codes.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "governance": {
+    "classification": "CLIENT_CONFIDENTIAL",
+    "cloud_opt_in": false,
+    "no_cloud": true,
+    "backup_verified_utc": null,
+    "cloud_override_ref": null
+  }
+}

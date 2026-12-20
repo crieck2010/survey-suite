@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_01",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "L1",
+      "drafted_value": "N 45-12-30 E",
+      "category": "bearing"
+    }
+  ],
+  "source_map": {
+    "L1": {
+      "value": "N 45-12-30 E",
+      "source_ref": "cogo:L1",
+      "category": "bearing"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

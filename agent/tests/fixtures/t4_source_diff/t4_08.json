@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_08",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "T1",
+      "drafted_value": "Oak Street",
+      "category": "label_text"
+    }
+  ],
+  "source_map": {
+    "T1": {
+      "value": "Oak Street",
+      "source_ref": "gis:street",
+      "category": "label_text"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

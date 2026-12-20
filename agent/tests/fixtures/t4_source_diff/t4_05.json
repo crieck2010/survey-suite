@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_05",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "LD1",
+      "drafted_value": "Thence S 12-00-00 W 200.00 ift to an iron pin",
+      "category": "legal_description"
+    }
+  ],
+  "source_map": {
+    "LD1": {
+      "value": "Thence S 12-00-00 W 200.00 ift to an iron pin",
+      "source_ref": "t1:deed1:p1",
+      "category": "legal_description"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

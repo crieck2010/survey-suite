@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t4_13",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "LD2",
+      "drafted_value": "Thence S 12-00-00 W 200.00 ift to a stone wall",
+      "category": "legal_description"
+    }
+  ],
+  "source_map": {
+    "LD2": {
+      "value": "Thence S 12-00-00 W 200.00 ift to an iron pin",
+      "source_ref": "t1:deed2:p1",
+      "category": "legal_description"
+    }
+  },
+  "seeded_class_1_ids": [
+    "LD2"
+  ],
+  "expected_class_3_ids": []
+}

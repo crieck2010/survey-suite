@@ -1,0 +1,17 @@
+{
+  "fixture_id": "t2_02",
+  "kind": "clean",
+  "deltas": [
+    {
+      "call_id": "C02-1",
+      "record_value": "120.50",
+      "measured_value": "120.50",
+      "linear_delta": "0.00",
+      "angular_delta": "0.0000",
+      "source_refs": [
+        "deed_02",
+        "cogo_02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "checklist_id": "alta_nsps_2026",
+  "checklist_version": "0.3.0",
+  "jurisdiction": "US-ALTA",
+  "authority": "ALTA / NSPS",
+  "standard_name": "2026 ALTA/NSPS Minimum Standard Detail Requirements for Land Title Surveys",
+  "standard_edition": "2026",
+  "adopted_dates": {
+    "ALTA": "2025-10-08",
+    "NSPS": "2025-10-17"
+  },
+  "effective_date": "2026-02-23",
+  "interim_baseline": false,
+  "items": [
+    {
+      "item_id": "ALTA-3A-EDITION",
+      "rule_citation": "ALTA/NSPS 2026 Section 3.A",
+      "title": "Standard edition 2026 confirmed for contracts executed on or after 2026-02-23",
+      "evidence_key": "standard_edition",
+      "rule_type": "equals",
+      "expected_value": "2026",
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "ALTA-3E-RPP",
+      "rule_citation": "ALTA/NSPS 2026 Section 3.E.v",
+      "title": "Relative Positional Precision <= 2 cm (0.07 ft) + 50 ppm at 95% confidence",
+      "evidence_key": "rpp_pass",
+      "rule_type": "bool_true",
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "ALTA-3E-LSA",
+      "rule_citation": "ALTA/NSPS 2026 Section 3.E.i",
+      "title": "RPP estimated via least-squares adjustment or full covariance inverse",
+      "evidence_key": "rpp_method",
+      "rule_type": "enum_required",
+      "allowed_values": [
+        "least_squares_adjustment",
+        "covariance_inverse"
+      ],
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "ALTA-4-RECORDS",
+      "rule_citation": "ALTA/NSPS 2026 Section 4",
+      "title": "Required records and title commitment status documented",
+      "evidence_key": "section_4_records_status",
+      "rule_type": "enum_required",
+      "allowed_values": [
+        "received",
+        "no_recent_commitment_documented"
+      ],
+      "required": true,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "ALTA-TABLEA-20",
+      "rule_citation": "ALTA/NSPS 2026 Table A Item 20",
+      "title": "Encroachment summary table included when Table A Item 20 is selected",
+      "evidence_key": "table_a_20_encroachment_summary",
+      "rule_type": "optional_table_a",
+      "flag_key": "table_a_20_selected",
+      "required": false,
+      "missing_status": "FAIL"
+    },
+    {
+      "item_id": "ALTA-TABLEA-21",
+      "rule_citation": "ALTA/NSPS 2026 Table A Item 21",
+      "title": "Optional write-in item mapped to Item 21 (never legacy Item 20)",
+      "evidence_key": "table_a_21_write_in_note",
+      "rule_type": "optional_table_a",
+      "flag_key": "table_a_21_selected",
+      "required": false,
+      "missing_status": "NEEDS_PLS"
+    },
+    {
+      "item_id": "ALTA-LINEAR-UNIT",
+      "rule_citation": "Spec Section 3.1 / Decision D5",
+      "title": "Explicit linear unit tag declared (ift, sft, or m; never bare ft)",
+      "evidence_key": "linear_unit",
+      "rule_type": "enum_required",
+      "allowed_values": [
+        "ift",
+        "sft",
+        "m"
+      ],
+      "required": true,
+      "missing_status": "FAIL"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_02",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "D1",
+      "drafted_value": "125.42 ift",
+      "category": "distance"
+    }
+  ],
+  "source_map": {
+    "D1": {
+      "value": "125.42 ift",
+      "source_ref": "cogo:D1",
+      "category": "distance"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

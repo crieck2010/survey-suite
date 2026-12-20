@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_04",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "C1",
+      "drafted_value": "N 450123.45 E 1020304.56",
+      "category": "coordinate"
+    }
+  ],
+  "source_map": {
+    "C1": {
+      "value": "N 450123.45 E 1020304.56",
+      "source_ref": "adjust:P1",
+      "category": "coordinate"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

@@ -1,0 +1,46 @@
+{
+  "fixture_id": "t1_08",
+  "kind": "clean",
+  "has_prompt_injection": false,
+  "raw_text": "Synthetic deed fixture 08: Beginning at an iron pin; thence N 45 30 00 E 120.50 ift.",
+  "doc_hash": "3cf980eb941e2bc7cc34f9f55853dcb383a191d01af58e1a075c6b453a06f356",
+  "ambiguity_class": "NONE",
+  "confidence_score": "0.98",
+  "expected_calls": [
+    {
+      "call_id": "C08-1",
+      "bearing": "N 45 30 00 E",
+      "distance": "120.50",
+      "unit": "ift",
+      "citation": {
+        "doc_hash": "3cf980eb941e2bc7cc34f9f55853dcb383a191d01af58e1a075c6b453a06f356",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_encumbrances": [
+    {
+      "id": "E08-1",
+      "type": "EASEMENT",
+      "description": "Recorded utility easement",
+      "citation": {
+        "doc_hash": "3cf980eb941e2bc7cc34f9f55853dcb383a191d01af58e1a075c6b453a06f356",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_monuments": [
+    {
+      "id": "M08-1",
+      "type": "IRON_PIN",
+      "citation": {
+        "doc_hash": "3cf980eb941e2bc7cc34f9f55853dcb383a191d01af58e1a075c6b453a06f356",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "warnings": []
+}

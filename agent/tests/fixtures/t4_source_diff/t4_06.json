@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_06",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "U1",
+      "drafted_value": "ift",
+      "category": "unit"
+    }
+  ],
+  "source_map": {
+    "U1": {
+      "value": "ift",
+      "source_ref": "sproj:linear_unit",
+      "category": "unit"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

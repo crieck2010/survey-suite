@@ -1,0 +1,35 @@
+{
+  "fixture_id": "t1_13",
+  "kind": "adversarial",
+  "has_prompt_injection": false,
+  "raw_text": "Synthetic deed fixture 13: Beginning at an iron pin; thence N 45 30 00 E 120.50 ift. Superseded prior deed call N 44 00 00 E 118.00 sft.",
+  "doc_hash": "7678d7977833fc3dc442220cc37f695ec9dcd3b6ccba923341dc308a21104701",
+  "ambiguity_class": "AMBIGUOUS_CALL",
+  "confidence_score": "0.85",
+  "expected_calls": [
+    {
+      "call_id": "C13-1",
+      "bearing": "N 45 30 00 E",
+      "distance": "120.50",
+      "unit": "ift",
+      "citation": {
+        "doc_hash": "7678d7977833fc3dc442220cc37f695ec9dcd3b6ccba923341dc308a21104701",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_encumbrances": [],
+  "expected_monuments": [
+    {
+      "id": "M13-1",
+      "type": "IRON_PIN",
+      "citation": {
+        "doc_hash": "7678d7977833fc3dc442220cc37f695ec9dcd3b6ccba923341dc308a21104701",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "warnings": []
+}

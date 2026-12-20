@@ -1,0 +1,9 @@
+{
+  "fixture_id": "t6_04",
+  "kind": "clean",
+  "narrative": "Adjusted corner count: {{corner_count}} with {{defect_count}} Class one defects.",
+  "engine_values": {
+    "corner_count": "8",
+    "defect_count": "0"
+  }
+}

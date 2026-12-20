@@ -1,0 +1,11 @@
+{
+  "queue_item_id": "JQ-001",
+  "actor_type": "agent",
+  "actor_id": "survey-agent-bot",
+  "decision": "Hold deed line",
+  "rationale": {
+    "evidence_relied_on": "deed call",
+    "evidence_discounted": "fence line",
+    "basis": "automated preference"
+  }
+}

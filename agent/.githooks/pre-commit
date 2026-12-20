@@ -1,0 +1,68 @@
+#!/bin/sh
+# SurveySuite D17 pre-commit public-repo leak guard.
+# Install once per clone: git config core.hooksPath .githooks
+# Blocks staged client job artifacts at any depth while exempting tests/.
+set -eu
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$staged_files" ]; then
+    exit 0
+fi
+
+blocked=0
+old_ifs="$IFS"
+IFS='
+'
+for path in $staged_files; do
+    # Normalize backslashes if any (Windows compatibility)
+    norm="$(printf '%s' "$path" | tr '\\' '/')"
+
+    # Exempt tests/ directories so gate-test fixtures (e.g., G5 .sproj) are allowed
+    case "$norm" in
+        tests/*) continue ;;
+    esac
+
+    base="$(basename "$norm")"
+
+    # Match client project manifests and job models anywhere
+    case "$base" in
+        *.sproj|*.sfield.json)
+            echo "BLOCKED (D17 leak guard): $path (client project file)" >&2
+            blocked=1
+            continue
+            ;;
+    esac
+
+    # Match job-folder subdirectories at any depth
+    case "$norm" in
+        raw/*|*/raw/*|records/*|*/records/*|audit/*|*/audit/*|deliverables/*|*/deliverables/*)
+            echo "BLOCKED (D17 leak guard): $path (client job folder artifact)" >&2
+            blocked=1
+            continue
+            ;;
+    esac
+
+    # Match client PDF files outside docs/ and releases/ (tests/ already exempt)
+    case "$base" in
+        *.pdf)
+            case "$norm" in
+                docs/*|releases/*) ;;
+                *)
+                    echo "BLOCKED (D17 leak guard): $path (PDF outside docs/ or releases/)" >&2
+                    blocked=1
+                    continue
+                    ;;
+            esac
+            ;;
+    esac
+done
+IFS="$old_ifs"
+
+if [ "$blocked" -ne 0 ]; then
+    echo "" >&2
+    echo "Commit aborted by .githooks/pre-commit (Decision D17, spec Section 8.7 TM-7)." >&2
+    echo "Client project data must never be committed to public repositories." >&2
+    exit 1
+fi
+
+exit 0

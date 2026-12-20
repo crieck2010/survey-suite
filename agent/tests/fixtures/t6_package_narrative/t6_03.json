@@ -1,0 +1,8 @@
+{
+  "fixture_id": "t6_03",
+  "kind": "clean",
+  "narrative": "Maximum linear delta reported: {{max_delta}} ift.",
+  "engine_values": {
+    "max_delta": "0.08"
+  }
+}

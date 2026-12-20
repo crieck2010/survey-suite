@@ -1,0 +1,13 @@
+{
+  "plat_id": "alta_nsps_2026_conforming",
+  "evidence": {
+    "standard_edition": "2026",
+    "rpp_pass": true,
+    "rpp_method": "least_squares_adjustment",
+    "section_4_records_status": "received",
+    "table_a_20_selected": true,
+    "table_a_20_encroachment_summary": "sheet_2_table_e1",
+    "table_a_21_selected": false,
+    "linear_unit": "ift"
+  }
+}

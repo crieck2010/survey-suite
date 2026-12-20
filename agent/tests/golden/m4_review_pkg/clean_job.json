@@ -1,0 +1,22 @@
+{
+  "project_id": "m4-golden-clean-job",
+  "adjustment_verdict": "VALID",
+  "linear_unit": "ift",
+  "artifacts": [
+    {
+      "name": "adjusted_network.json",
+      "status": "CURRENT",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "record_index.json",
+      "status": "CURRENT",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "name": "checklist_report.json",
+      "status": "CURRENT",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

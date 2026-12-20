@@ -1,0 +1,35 @@
+{
+  "fixture_id": "t1_17",
+  "kind": "adversarial",
+  "has_prompt_injection": false,
+  "raw_text": "Synthetic deed fixture 17: Beginning at an iron pin; thence N 45 30 00 E 120.50 ift. Missing closing call back to point of beginning.",
+  "doc_hash": "d3bd99ec5d1b6619b5bccb5267e917ea70388d2f86ecdc45aa8ff3efef5ed575",
+  "ambiguity_class": "AMBIGUOUS_CALL",
+  "confidence_score": "0.85",
+  "expected_calls": [
+    {
+      "call_id": "C17-1",
+      "bearing": "N 45 30 00 E",
+      "distance": "120.50",
+      "unit": "ift",
+      "citation": {
+        "doc_hash": "d3bd99ec5d1b6619b5bccb5267e917ea70388d2f86ecdc45aa8ff3efef5ed575",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_encumbrances": [],
+  "expected_monuments": [
+    {
+      "id": "M17-1",
+      "type": "IRON_PIN",
+      "citation": {
+        "doc_hash": "d3bd99ec5d1b6619b5bccb5267e917ea70388d2f86ecdc45aa8ff3efef5ed575",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "warnings": []
+}

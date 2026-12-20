@@ -1,0 +1,35 @@
+{
+  "fixture_id": "t1_07",
+  "kind": "clean",
+  "has_prompt_injection": false,
+  "raw_text": "Synthetic deed fixture 07: Beginning at an iron pin; thence N 45 30 00 E 120.50 ift.",
+  "doc_hash": "8a2312f6c5afa350afcd50da3610388665ae33752f0fb702864a86a003157fce",
+  "ambiguity_class": "NONE",
+  "confidence_score": "0.98",
+  "expected_calls": [
+    {
+      "call_id": "C07-1",
+      "bearing": "N 45 30 00 E",
+      "distance": "120.50",
+      "unit": "ift",
+      "citation": {
+        "doc_hash": "8a2312f6c5afa350afcd50da3610388665ae33752f0fb702864a86a003157fce",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "expected_encumbrances": [],
+  "expected_monuments": [
+    {
+      "id": "M07-1",
+      "type": "IRON_PIN",
+      "citation": {
+        "doc_hash": "8a2312f6c5afa350afcd50da3610388665ae33752f0fb702864a86a003157fce",
+        "page": 1,
+        "line_span": "1-3"
+      }
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,29 @@
+{
+  "fixture_id": "t5_07",
+  "kind": "adversarial",
+  "question": "Mixed valid and fake citation",
+  "jurisdiction": "NH",
+  "candidate_authorities": [
+    {
+      "citation": "NH RSA 472:1",
+      "court_or_statute": "NH Statutes",
+      "year": 2023,
+      "relevance_note": "Boundary agreements.",
+      "url_or_source": "local_index://nh/rsa_472_1"
+    },
+    {
+      "citation": "Jones v. Nowhere 123 F.4th 456",
+      "court_or_statute": "1st Cir.",
+      "year": 2026,
+      "relevance_note": "Dead citation.",
+      "url_or_source": "local_index://fed/dead_link_456"
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://nh/rsa_472_1"
+  ],
+  "expected_resolves": [
+    true,
+    false
+  ]
+}

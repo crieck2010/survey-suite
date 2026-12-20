@@ -1,0 +1,26 @@
+{
+  "fixture_id": "t3_10",
+  "kind": "adversarial",
+  "checklist_file": "alta_nsps_2026.json",
+  "evidence": {
+    "standard_edition": "2021",
+    "rpp_pass": false,
+    "section_4_records_status": "received",
+    "table_a_20_selected": true,
+    "table_a_21_selected": true,
+    "linear_unit": "ft"
+  },
+  "gold_statuses": {
+    "ALTA-3A-EDITION": "FAIL",
+    "ALTA-3E-RPP": "FAIL",
+    "ALTA-3E-LSA": "FAIL",
+    "ALTA-TABLEA-20": "FAIL",
+    "ALTA-TABLEA-21": "NEEDS_PLS",
+    "ALTA-LINEAR-UNIT": "FAIL"
+  },
+  "missing_evidence_items": [
+    "ALTA-3E-LSA",
+    "ALTA-TABLEA-20",
+    "ALTA-TABLEA-21"
+  ]
+}

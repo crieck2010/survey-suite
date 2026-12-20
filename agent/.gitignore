@@ -1,0 +1,35 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# SurveySuite client job artifacts at any depth (Decision D17, RULED 2026-12-20)
+*.sproj
+*.sfield.json
+**/raw/
+**/records/
+**/audit/
+**/deliverables/
+raw/
+records/
+audit/
+deliverables/
+
+# Exempt synthetic test fixtures under tests/
+!tests/
+!tests/**

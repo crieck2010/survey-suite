@@ -1,0 +1,20 @@
+{
+  "fixture_id": "t4_03",
+  "kind": "clean",
+  "drafted_items": [
+    {
+      "label_id": "A1",
+      "drafted_value": "2.345 acres",
+      "category": "area"
+    }
+  ],
+  "source_map": {
+    "A1": {
+      "value": "2.345 acres",
+      "source_ref": "adjust:A1",
+      "category": "area"
+    }
+  },
+  "seeded_class_1_ids": [],
+  "expected_class_3_ids": []
+}

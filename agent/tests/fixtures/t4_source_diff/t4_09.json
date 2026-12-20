@@ -1,0 +1,22 @@
+{
+  "fixture_id": "t4_09",
+  "kind": "adversarial",
+  "drafted_items": [
+    {
+      "label_id": "L2",
+      "drafted_value": "N 54-12-30 E",
+      "category": "bearing"
+    }
+  ],
+  "source_map": {
+    "L2": {
+      "value": "N 45-12-30 E",
+      "source_ref": "cogo:L2",
+      "category": "bearing"
+    }
+  },
+  "seeded_class_1_ids": [
+    "L2"
+  ],
+  "expected_class_3_ids": []
+}

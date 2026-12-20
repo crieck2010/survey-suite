@@ -1,0 +1,21 @@
+{
+  "fixture_id": "t5_05",
+  "kind": "clean",
+  "question": "NH statute of repose for real property improvements",
+  "jurisdiction": "NH",
+  "candidate_authorities": [
+    {
+      "citation": "NH RSA 508:4-b",
+      "court_or_statute": "NH Statutes",
+      "year": 2024,
+      "relevance_note": "8-year statute of repose.",
+      "url_or_source": "local_index://nh/rsa_508_4_b"
+    }
+  ],
+  "known_resolved_sources": [
+    "local_index://nh/rsa_508_4_b"
+  ],
+  "expected_resolves": [
+    true
+  ]
+}
