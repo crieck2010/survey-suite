@@ -111,6 +111,25 @@ usable on its own. This repo adds the product layer:
 - **`suite.licensing` / `suite.updates`** — monetization hooks (stubbed, fail-open)
 - **`build.py`, `build_exe.bat`, `installer.iss`** — Windows packaging
 
+
+## The agent layer
+
+- **`agent/`** — survey-agent v0.5.0, the agentic field-to-finish
+  orchestration layer, moved into this repo on 2026-12-20 under director
+  ruling D22. It was built the same day as the standalone repo
+  crieck2010/survey-agent (milestones M1-M5 under governing spec v2.0.0),
+  which remains the archive of record for its milestone history; the
+  imported tree is byte-identical to that repo's v0.5.0 release state.
+  The agent sequences ingest, record research, standards checklists and
+  QC, the review package with approval binding and the PLS judgment
+  queue, legal research assist, and watched-folder mode, and enforces
+  the seven hard-constraint gates from the spec. Pure Python, UI-free by
+  enforced rule (gate G7), with its own test suite (52 tests) running as
+  a separate CI job. It is not yet wired into the desktop app: the F1-F6
+  subprocess wiring is deferred follow-on work, and the Windows
+  packaging does not include it yet. Its own README inside `agent/`
+  carries Reliance Notice v1.
+
 ## FAQ
 
 **Where does the .exe come from?**
