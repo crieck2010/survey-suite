@@ -167,3 +167,185 @@ def _write_recent(paths: list[str]) -> None:
 def remember_project(sproj_path: str) -> None:
     paths = [p for p in recent_projects() if p != sproj_path]
     _write_recent([sproj_path] + paths)
+
+
+# -- .sproj v2 additive migration (Wiring Spec Section 4.2) --------------
+
+SCHEMA_VERSION_V2 = 2
+VALID_LINEAR_UNITS = frozenset({"ift", "sft", "m"})
+VALID_HEIGHT_TYPES = frozenset({"ellipsoidal_only", "orthometric_external"})
+VALID_CLASSIFICATIONS = frozenset({
+    "CLIENT_CONFIDENTIAL",
+    "PUBLIC_RECORD_IN_JOB",
+    "SENSITIVE_SEGREGATED",
+})
+
+
+def _validate_d12_vertical_datum(vd: dict) -> None:
+    """Enforce D12 bidirectional invariant on vertical_datum metadata."""
+    ht = vd.get("height_type", "ellipsoidal_only")
+    if ht not in VALID_HEIGHT_TYPES:
+        raise ValueError(f"invalid height_type: {ht!r}")
+    if vd.get("posture") != "metadata_only":
+        raise ValueError("vertical_datum.posture must be 'metadata_only'")
+    geoid_name = vd.get("geoid_model_name")
+    geoid_ver = vd.get("geoid_model_version")
+    suppress = vd.get("suppress_orthometric_outputs")
+    if not isinstance(suppress, bool):
+        raise ValueError("suppress_orthometric_outputs must be a boolean")
+    has_geoid = bool(geoid_name) or bool(geoid_ver)
+    if ht == "ellipsoidal_only" and not suppress:
+        raise ValueError(
+            "VERTICAL_DATUM_INCONSISTENT: ellipsoidal_only requires "
+            "suppress_orthometric_outputs=True"
+        )
+    if ht == "orthometric_external" and not has_geoid:
+        raise ValueError(
+            "VERTICAL_DATUM_INCONSISTENT: orthometric_external requires "
+            "geoid_model_name and geoid_model_version"
+        )
+    if not suppress and not has_geoid:
+        raise ValueError(
+            "VERTICAL_DATUM_INCONSISTENT: suppress_orthometric_outputs=False "
+            "requires geoid_model_name and geoid_model_version"
+        )
+
+
+def validate_sproj_v2(data: dict) -> dict:
+    """Validate a schema_version 2 .sproj manifest dict; raises ValueError on defect."""
+    if data.get("format") != FORMAT:
+        raise ValueError(f"not a SurveySuite project file: format={data.get('format')!r}")
+    ver = data.get("schema_version")
+    if ver != SCHEMA_VERSION_V2:
+        raise ValueError(f"expected schema_version {SCHEMA_VERSION_V2}, got {ver!r}")
+    for key in ("project_id", "created_utc", "modified_utc", "jurisdiction"):
+        val = data.get(key)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"missing or empty required v2 field: {key}")
+    crs = data.get("crs")
+    if not isinstance(crs, dict):
+        raise ValueError("v2 crs must be an object")
+    unit = crs.get("linear_unit")
+    if unit not in VALID_LINEAR_UNITS:
+        raise ValueError(
+            f"UNIT_TAG_REQUIRED: crs.linear_unit must be one of "
+            f"{sorted(VALID_LINEAR_UNITS)}, got {unit!r}"
+        )
+    for req in ("epsg_or_wkt2", "frame", "epoch"):
+        if req not in crs or crs[req] in (None, ""):
+            raise ValueError(f"missing required crs field: {req}")
+    if not isinstance(crs["epoch"], (int, float)):
+        raise ValueError("crs.epoch must be a decimal year number")
+    vd = data.get("vertical_datum")
+    if not isinstance(vd, dict):
+        raise ValueError("v2 vertical_datum must be an object")
+    _validate_d12_vertical_datum(vd)
+    gov = data.get("governance")
+    if not isinstance(gov, dict):
+        raise ValueError("v2 governance must be an object")
+    if gov.get("classification") not in VALID_CLASSIFICATIONS:
+        raise ValueError(f"invalid governance.classification: {gov.get('classification')!r}")
+    if not isinstance(gov.get("cloud_opt_in"), bool) or not isinstance(gov.get("no_cloud"), bool):
+        raise ValueError("governance cloud_opt_in and no_cloud must be booleans")
+    if not isinstance(data.get("checklists"), list):
+        raise ValueError("v2 checklists must be a list")
+    code_ref = data.get("code_set_ref")
+    if not isinstance(code_ref, dict) or "path" not in code_ref or "sha256" not in code_ref:
+        raise ValueError("v2 code_set_ref must be an object with path and sha256")
+    return data
+
+
+def _utc_rfc3339_z() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def migrate_sproj_v1_to_v2(
+    src_path: str | Path,
+    dst_path: str | Path,
+    *,
+    project_id: str,
+    jurisdiction: str,
+    epsg_or_wkt2: str,
+    frame: str,
+    epoch: float,
+    linear_unit: str,
+    combined_scale_factor: float = 1.0,
+    vertical_datum: dict | None = None,
+    checklists: list | None = None,
+    code_set_ref: dict | None = None,
+    governance: dict | None = None,
+    display_name: str | None = None,
+) -> Path:
+    """Explicitly migrate a v1 .sproj file to a NEW v2 file without mutating v1."""
+    src = Path(src_path).resolve()
+    dst = Path(dst_path).resolve()
+    if src == dst:
+        raise ValueError(
+            "Refusing silent in-place mutation of v1 .sproj file; "
+            "specify a distinct destination path for schema_version 2."
+        )
+    if not src.is_file():
+        raise FileNotFoundError(f"source .sproj not found: {src}")
+    with src.open("r", encoding="utf-8") as fh:
+        raw = json.load(fh)
+    if raw.get("format") != FORMAT:
+        raise ValueError(f"not a SurveySuite project file: {src}")
+    if raw.get("schema_version", 1) > SCHEMA_VERSION:
+        raise ValueError(
+            f"source schema_version {raw.get('schema_version')} is not v1; "
+            "refusing migration"
+        )
+
+    now = _utc_rfc3339_z()
+    migrated = dict(raw)
+    migrated["format"] = FORMAT
+    migrated["schema_version"] = SCHEMA_VERSION_V2
+    migrated["project_id"] = project_id
+    if display_name is not None:
+        migrated["display_name"] = display_name
+    migrated["created_utc"] = raw.get("created_utc") or now
+    migrated["modified_utc"] = now
+    migrated["jurisdiction"] = jurisdiction
+    migrated["crs"] = {
+        "epsg_or_wkt2": epsg_or_wkt2,
+        "frame": frame,
+        "epoch": float(epoch),
+        "linear_unit": linear_unit,
+        "combined_scale_factor": float(combined_scale_factor),
+    }
+    migrated["vertical_datum"] = vertical_datum or {
+        "datum_name": "NAVD88",
+        "height_type": "ellipsoidal_only",
+        "geoid_model_name": None,
+        "geoid_model_version": None,
+        "vertical_unit": "m",
+        "posture": "metadata_only",
+        "suppress_orthometric_outputs": True,
+    }
+    migrated["checklists"] = list(checklists) if checklists is not None else []
+    migrated["code_set_ref"] = code_set_ref or {"path": "", "sha256": ""}
+    migrated["governance"] = governance or {
+        "classification": "CLIENT_CONFIDENTIAL",
+        "cloud_opt_in": False,
+        "no_cloud": True,
+        "backup_verified_utc": None,
+        "cloud_override_ref": None,
+    }
+    migrated["generator"] = f"survey-suite {__version__()}"
+
+    validate_sproj_v2(migrated)
+
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f"{dst.name}.tmp")
+    data_bytes = (json.dumps(migrated, indent=2) + "\n").encode("utf-8")
+    try:
+        with tmp.open("wb") as fh:
+            fh.write(data_bytes)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, dst)
+    except Exception:
+        if tmp.exists():
+            tmp.unlink()
+        raise
+    return dst
