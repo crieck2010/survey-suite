@@ -12,7 +12,11 @@ from typing import Sequence
 from survey_agent import __version__
 from survey_agent.checklists import run_checklist_on_plat
 from survey_agent.control_reports import ingest_and_verify_control_reports
-from survey_agent.engine_runner import DEFAULT_TIMEOUT_SECONDS, run_f1_to_f4_pipeline
+from survey_agent.engine_runner import (
+    DEFAULT_TIMEOUT_SECONDS,
+    run_f1_to_f4_pipeline,
+    run_f1_to_f6_pipeline,
+)
 from survey_agent.errors import SurveyError
 from survey_agent.eval_harness import run_eval
 from survey_agent.run_record import verify_run_record
@@ -80,6 +84,14 @@ def _build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--opus-report", type=Path, default=None, help="Optional OPUS text report to parse")
     run_p.add_argument("--run-id", default=None, help="Optional explicit run UUID")
     run_p.add_argument("--operator-id", default="operator")
+    run_p.add_argument("--phase", choices=("F1-F4", "F1-F6"), default="F1-F4")
+    run_p.add_argument("--job", type=Path, default=None, help="Existing .sfield.json for F5-F6")
+    run_p.add_argument("--weights", type=Path, default=None, help="Optional weights.json for F5")
+    run_p.add_argument("--parcel", type=Path, default=None, help="Parcel JSON for F6 drafting")
+    run_p.add_argument("--keys", type=Path, default=None, help="Description keys JSON for F6 linework")
+    run_p.add_argument("--prefixes", type=Path, default=None, help="Figure prefixes JSON for F6 linework")
+    run_p.add_argument("--basemap", type=Path, default=None, help="Optional GeoTIFF basemap for F6")
+    run_p.add_argument("--draft-with-exceptions", action="store_true")
     run_p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_SECONDS)
 
     return parser
@@ -129,14 +141,31 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "run":
         try:
-            out = run_f1_to_f4_pipeline(
-                args.sproj,
-                raw_csv_path=args.raw_csv,
-                opus_report_path=args.opus_report,
-                run_id=args.run_id,
-                operator_id=args.operator_id,
-                timeout_seconds=args.timeout,
-            )
+            if args.phase == "F1-F6":
+                out = run_f1_to_f6_pipeline(
+                    args.sproj,
+                    raw_csv_path=args.raw_csv,
+                    job_path=args.job,
+                    opus_report_path=args.opus_report,
+                    weights_path=args.weights,
+                    parcel_path=args.parcel,
+                    keys_path=args.keys,
+                    prefixes_path=args.prefixes,
+                    basemap_path=args.basemap,
+                    draft_with_exceptions=bool(args.draft_with_exceptions),
+                    run_id=args.run_id,
+                    operator_id=args.operator_id,
+                    timeout_seconds=args.timeout,
+                )
+            else:
+                out = run_f1_to_f4_pipeline(
+                    args.sproj,
+                    raw_csv_path=args.raw_csv,
+                    opus_report_path=args.opus_report,
+                    run_id=args.run_id,
+                    operator_id=args.operator_id,
+                    timeout_seconds=args.timeout,
+                )
         except SurveyError as exc:
             print(json.dumps({"status": "FAIL", **exc.to_dict()}, sort_keys=True))
             return 2

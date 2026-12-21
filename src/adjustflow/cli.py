@@ -46,8 +46,7 @@ def _validity_checks(data: report_mod.ReportData) -> dict:
             redund_ok &= ok
             redund_detail.append(
                 f"RTK: {n_occ} occupations / {n_pt} points "
-                f"({'redundant' if ok else 'no redundancy -- single '
-                  'occupations cannot be checked'})")
+                f"({'redundant' if ok else 'no redundancy -- single occupations cannot be checked'})")
     for tag, res in (("level net", data.levelnet), ("traverse", data.traverse)):
         if res is not None:
             ok = res.dof > 0
@@ -92,7 +91,19 @@ def _validity_checks(data: report_mod.ReportData) -> dict:
                    "; ".join(blund_detail) or "no snooping path"))
 
     valid = all(c[1] for c in checks)
-    return {"valid": valid, "checks": checks}
+    by_name = {name: ok for name, ok, _ in checks}
+    hard_fail = (
+        not by_name.get("Datum defined", True)
+        or not by_name.get("Stochastic model validated", True)
+        or not by_name.get("No unresolved blunders", True)
+    )
+    if valid:
+        verdict = "VALID"
+    elif hard_fail:
+        verdict = "INVALID"
+    else:
+        verdict = "INDETERMINATE"
+    return {"valid": valid, "verdict": verdict, "checks": checks}
 
 
 def _sadj_points(data: report_mod.ReportData):
@@ -230,7 +241,7 @@ def cmd_run(args) -> int:
         if not args.json:
             print(f"adjusted job revision written: {args.adjusted_job}")
 
-    verdict = "VALID" if data.validity["valid"] else "NOT VALID"
+    verdict = data.validity.get("verdict") or ("VALID" if data.validity["valid"] else "INVALID")
     if args.json:
         payload = {
             "engine": "adjustflow",

@@ -137,6 +137,9 @@ def validity_failures(doc: SadjDoc) -> List[Tuple[str, str]]:
     validity = doc.validity
     if not validity:
         return [("validity block present", "no validity block in .sadj.json")]
+    verdict = validity.get("verdict")
+    if verdict is not None and str(verdict).upper() != "VALID":
+        return [("validity.verdict", f"adjustment verdict is {verdict!r}, expected 'VALID'")]
     if validity.get("valid") is True:
         return []
     checks = validity.get("checks", [])
