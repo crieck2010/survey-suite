@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 from typing import Dict, List, Optional, Tuple
 
-from .geometry import M_PER_FT, format_bearing, format_distance
+from .geometry import FOOT_UNITS, M_PER_FT, format_bearing, format_distance, m_per_unit
 
 # (width_in, height_in), landscape.
 SHEETS: Dict[str, Tuple[float, float]] = {
@@ -51,7 +51,7 @@ def parse_scale(spec: str, units: str) -> dict:
     except ValueError:
         raise ValueError(
             f"scale must be 'fit' or a standard scale, got {spec!r}")
-    if units == "ft":
+    if units in FOOT_UNITS:
         if val not in STD_SCALES_FT:
             raise ValueError(
                 f"scale {spec} is not standard for ft units; "
@@ -80,9 +80,9 @@ class Viewport:
             self.scale = {"mode": "fit", "units": units,
                           "k_pt_per_m": k}
         else:
-            if units == "ft":
+            if units in FOOT_UNITS:
                 # 1 ft world = 72 / ft_per_in points
-                k = 72.0 / (scale["ft_per_in"] * M_PER_FT)
+                k = 72.0 / (scale["ft_per_in"] * m_per_unit(units))
             else:
                 k = 72.0 / (scale["ratio"] * 0.0254)
             self.scale = dict(scale)
@@ -100,12 +100,12 @@ class Viewport:
     def scale_label(self) -> str:
         s = self.scale
         if s["mode"] == "fit":
-            if self.units == "ft":
-                fpi = 72.0 / (self.k * M_PER_FT)
+            if self.units in FOOT_UNITS:
+                fpi = 72.0 / (self.k * m_per_unit(self.units))
                 return f"FIT (1\" = {fpi:.1f}')"
             ratio = 72.0 / (self.k * 0.0254)
             return f"FIT (1:{ratio:,.0f})"
-        if self.units == "ft":
+        if self.units in FOOT_UNITS:
             return f"1\" = {s['ft_per_in']:g}'"
         return f"1:{s['ratio']:g}"
 
@@ -141,17 +141,18 @@ def draw_scale_bar(c, x: float, y: float, scale: dict, units: str,
     ts = style.text_style("label")
     if scale["mode"] == "fit":
         k = scale["k_pt_per_m"]
-        if units == "ft":
-            world_units = bar_in * 72.0 / (k * M_PER_FT)  # feet
+        mpu = m_per_unit(units)
+        if units in FOOT_UNITS:
+            world_units = bar_in * 72.0 / (k * mpu)  # feet
             unit = "ft"
         else:
             world_units = bar_in * 72.0 / k  # metres
             unit = "m"
         nice = _nice_number(world_units)
-        bar_pt = nice * (k * M_PER_FT if units == "ft" else k)
+        bar_pt = nice * (k * mpu if units in FOOT_UNITS else k)
         _draw_bar(c, x, y, bar_pt, nice, 4, unit, st, ts)
         return
-    if units == "ft":
+    if units in FOOT_UNITS:
         fpi = scale["ft_per_in"]
         # bar spans a nice round number of feet close to bar_in inches
         nice = _nice_number(bar_in * fpi)
@@ -434,3 +435,12 @@ def _wrap(text: str, width: int) -> List[str]:
     if cur:
         lines.append(cur)
     return lines
+
+
+def draw_draft_watermark(c, sw: float, sh: float,
+                         text: str = "DRAFT - UNREVIEWED") -> None:
+    """Stamp a clear unreviewed draft watermark on the sheet (Hard Constraint 6)."""
+    c.set_fill((175, 45, 45))
+    c.text(sw / 2.0, sh / 2.0, text,
+           font="Helvetica-Bold", size=48, align="center")
+    c.set_fill((0, 0, 0))

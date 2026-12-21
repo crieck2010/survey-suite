@@ -63,6 +63,21 @@ def _cmd_build(args: argparse.Namespace) -> int:
         print(f"linework: build failed: {exc}", file=sys.stderr)
         return EXIT_ERROR
     counts = result.counts()
+    if args.json:
+        payload = {
+            "engine": "linework",
+            "version": __version__,
+            "command": "build",
+            "output": args.out,
+            "counts": counts,
+            "flags": list(result.flags),
+            "warnings": list(result.warnings),
+            "strict": bool(args.strict),
+            "status": "STRICT_FAIL" if (args.strict and result.flags) else "OK",
+        }
+        json.dump(payload, sys.stdout, indent=2, ensure_ascii=False)
+        sys.stdout.write("\n")
+        return EXIT_STRICT if (args.strict and result.flags) else EXIT_OK
     print(f"figures: {counts['n_figures']} "
           f"({counts['n_closed_figures']} closed, "
           f"{counts['n_open_figures']} open, "
@@ -117,6 +132,7 @@ def build_parser() -> argparse.ArgumentParser:
                         "sagitta by the adapters (default 0.01)")
     b.add_argument("--strict", action="store_true",
                    help="exit 2 when the build produces any flags")
+    b.add_argument("--json", action="store_true", help="emit pure JSON to stdout")
     b.set_defaults(func=_cmd_build)
 
     for name, help_text in (
@@ -127,6 +143,8 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "codeset-template":
             t.add_argument("--preset", choices=["emlid", "civil3d"],
                            default="emlid")
+        t.add_argument("--json", action="store_true",
+                       help="emit pure JSON to stdout (default for template)")
         t.set_defaults(func=_cmd_template)
     return p
 

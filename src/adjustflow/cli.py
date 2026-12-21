@@ -15,7 +15,7 @@ import argparse
 import json
 import sys
 
-from . import jobio, levelnet, report as report_mod, rtk, \
+from . import __version__, jobio, levelnet, report as report_mod, rtk, \
     stochastic, traverse
 
 
@@ -207,16 +207,19 @@ def cmd_run(args) -> int:
 
     with open(args.report, "w", encoding="utf-8") as fh:
         fh.write(report_mod.build_report(data))
-    print(f"report written: {args.report}")
+    if not args.json:
+        print(f"report written: {args.report}")
 
+    sadj = None
     if args.out:
         sadj = jobio.write_sadj(
             args.out, job_path=args.job, weights_path=args.weights,
             weights_cfg=cfg, paths_run=paths,
             points=_sadj_points(data), validity=data.validity,
             report_path=args.report, notes=notes)
-        print(f"adjusted-products contract written: {args.out} "
-              f"({len(sadj['points'])} points)")
+        if not args.json:
+            print(f"adjusted-products contract written: {args.out} "
+                  f"({len(sadj['points'])} points)")
 
     if args.adjusted_job and rtk_res is not None:
         by_name = {p.name: {"easting": p.easting, "northing": p.northing,
@@ -224,10 +227,27 @@ def cmd_run(args) -> int:
                             "sigma_n": p.sigma_n, "sigma_u": p.sigma_u}
                    for p in rtk_res.points}
         jobio.write_adjusted_job_revision(project, by_name, args.adjusted_job)
-        print(f"adjusted job revision written: {args.adjusted_job}")
+        if not args.json:
+            print(f"adjusted job revision written: {args.adjusted_job}")
 
     verdict = "VALID" if data.validity["valid"] else "NOT VALID"
-    print(f"verdict: {verdict}")
+    if args.json:
+        payload = {
+            "engine": "adjustflow",
+            "version": __version__,
+            "command": "run",
+            "report": args.report,
+            "out": args.out,
+            "adjusted_job": args.adjusted_job if rtk_res is not None else None,
+            "n_points": len(sadj["points"]) if sadj is not None else len(_sadj_points(data)),
+            "paths_run": paths,
+            "valid": bool(data.validity["valid"]),
+            "verdict": verdict,
+            "validity": data.validity,
+        }
+        print(json.dumps(payload, indent=2))
+    else:
+        print(f"verdict: {verdict}")
     return 0 if data.validity["valid"] else 1
 
 
@@ -261,10 +281,14 @@ def main(argv=None) -> int:
                        help="chi-square significance level")
     p_run.add_argument("--snoop-threshold", type=float, default=3.29,
                        help="data-snooping |w| threshold")
+    p_run.add_argument("--json", action="store_true",
+                       help="emit pure JSON to stdout")
     p_run.set_defaults(func=cmd_run)
 
     p_w = sub.add_parser("weights-template",
                          help="print an editable weights JSON template")
+    p_w.add_argument("--json", action="store_true",
+                     help="emit pure JSON to stdout (default for template)")
     p_w.set_defaults(func=cmd_weights_template)
 
     args = parser.parse_args(argv)

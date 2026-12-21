@@ -7,7 +7,7 @@ import json
 import sys
 
 from . import __version__
-from .compose import compose_deliverable
+from .compose import SealRefused, compose_deliverable
 from .layout import SHEETS
 from .sadj import DraftRefused, SadjError
 from .styles import StyleError, load_style, style_template, DEFAULT_STYLE
@@ -25,7 +25,11 @@ def cmd_draft(args) -> int:
     try:
         style = _style_arg(args.style)
     except StyleError as exc:
-        print(f"draft: style error: {exc}", file=sys.stderr)
+        if args.json:
+            json.dump({"engine": "drafting", "version": __version__, "status": "ERROR", "error": str(exc)}, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+        else:
+            print(f"draft: style error: {exc}", file=sys.stderr)
         return 2
 
     options = {
@@ -53,21 +57,41 @@ def cmd_draft(args) -> int:
             "license_no": args.license_no,
             "state": args.surveyor_state,
         },
+        "approval_path": args.approval,
+        "reviewed_pdf_path": args.reviewed_pdf,
+        "run_record_head_hash": args.run_record_head_hash,
+        "require_seal": args.require_seal,
     }
     try:
         manifest = compose_deliverable(
             args.adjusted, args.parcel, style, args.out, options)
-    except DraftRefused as exc:
-        print(f"draft: {exc}", file=sys.stderr)
+    except (DraftRefused, SealRefused) as exc:
+        if args.json:
+            code = getattr(exc, "code", "ADJUSTMENT_NOT_VALID")
+            json.dump({"engine": "drafting", "version": __version__, "status": "REFUSED", "code": code, "error": str(exc)}, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+        else:
+            print(f"draft: {exc}", file=sys.stderr)
         return 3
     except (SadjError, ParcelError, StyleError, LayerError,
             ValueError) as exc:
-        print(f"draft: error: {exc}", file=sys.stderr)
+        if args.json:
+            json.dump({"engine": "drafting", "version": __version__, "status": "ERROR", "error": str(exc)}, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+        else:
+            print(f"draft: error: {exc}", file=sys.stderr)
         return 2
-    print(f"wrote {args.out} "
-          f"({manifest['outputs']['pdf']['bytes']} bytes, "
-          f"scale {manifest['scale']})")
-    print(f"wrote {args.out.rsplit('.', 1)[0]}.manifest.json")
+    if args.json:
+        payload = dict(manifest)
+        payload["engine"] = "drafting"
+        payload["version"] = __version__
+        json.dump(payload, sys.stdout, indent=2)
+        sys.stdout.write("\n")
+    else:
+        print(f"wrote {args.out} "
+              f"({manifest['outputs']['pdf']['bytes']} bytes, "
+              f"scale {manifest['scale']})")
+        print(f"wrote {args.out.rsplit('.', 1)[0]}.manifest.json")
     return 0
 
 
@@ -119,10 +143,22 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--surveyor_name", default="")
         p.add_argument("--license_no", default="")
         p.add_argument("--surveyor_state", default="")
+        p.add_argument("--approval", default=None,
+                       help="path to audit/f8_approval.json (D13 Option A)")
+        p.add_argument("--reviewed-pdf", dest="reviewed_pdf", default=None,
+                       help="draft PDF path to verify against approval hash")
+        p.add_argument("--run-record-head-hash", dest="run_record_head_hash", default=None,
+                       help="expected run record head hash")
+        p.add_argument("--require-seal", dest="require_seal", action="store_true",
+                       help="refuse output if valid approval is missing")
+        p.add_argument("--json", action="store_true",
+                       help="emit pure JSON to stdout")
         p.set_defaults(kind=kind, func=cmd_draft)
 
     st = sub.add_parser("style-template",
                         help="print the default style sheet JSON")
+    st.add_argument("--json", action="store_true",
+                    help="emit pure JSON to stdout (default for template)")
     st.set_defaults(func=cmd_style_template)
     return ap
 

@@ -28,7 +28,7 @@ from typing import Any, Callable
 
 from survey_agent.errors import SurveyGateError
 
-LOOPBACK_HOSTS: frozenset[str] = frozenset({"127.0.0.1", "::1", "localhost"})
+LOOPBACK_HOSTS: frozenset[str] = frozenset({"127.0.0.1", "::1"})
 
 
 def _is_loopback_url(url: str) -> bool:
@@ -36,12 +36,13 @@ def _is_loopback_url(url: str) -> bool:
     host = parsed.hostname
     if not host:
         return False
-    if host.lower() == "localhost":
-        return True
-    try:
-        return ipaddress.ip_address(host).is_loopback
-    except ValueError:
-        return False
+    if host not in LOOPBACK_HOSTS:
+        try:
+            addr = ipaddress.ip_address(host)
+        except ValueError:
+            return False
+        return addr.is_loopback and addr.compressed in LOOPBACK_HOSTS
+    return True
 
 
 def assert_loopback_endpoint(url: str, *, no_cloud: bool = True, phase: str = "F1") -> None:

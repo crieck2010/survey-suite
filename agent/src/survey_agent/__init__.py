@@ -93,6 +93,7 @@ from survey_agent.units import (
     IFT_TO_METERS,
     SFT_TO_METERS,
     convert_linear,
+    adapt_legacy_unit,
     validate_linear_unit,
 )
 
@@ -167,6 +168,7 @@ __all__ = [
     "score_t3_pair",
     "update_queue_item",
     "validate_d21_rationale",
+    "adapt_legacy_unit",
     "validate_linear_unit",
     "validate_project_cloud_policy",
     "validate_t1_output",

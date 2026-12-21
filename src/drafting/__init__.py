@@ -28,7 +28,7 @@ from .geometry import (
 )
 from .styles import DEFAULT_STYLE, Style, load_style, style_template
 from .layers import Layer, WorldFileRaster, build_layers
-from .compose import compose_deliverable
+from .compose import DRAFT_WATERMARK, SealRefused, compose_deliverable, validate_f8_approval
 
 __version__ = "0.1.3"
 
@@ -50,5 +50,8 @@ __all__ = [
     "Layer",
     "WorldFileRaster",
     "build_layers",
+    "DRAFT_WATERMARK",
+    "SealRefused",
     "compose_deliverable",
+    "validate_f8_approval",
 ]

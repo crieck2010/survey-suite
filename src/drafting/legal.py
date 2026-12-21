@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
-from .geometry import ResolvedParcel, format_bearing, format_distance, m_to_ft
+from .geometry import FOOT_UNITS, ResolvedParcel, format_bearing, format_distance, m_per_unit
 
 
 def generate_legal_description(
@@ -49,10 +49,11 @@ def generate_legal_description(
     pob_note = ""
     if point_coords and pob in point_coords:
         e, n = point_coords[pob]
-        if parcel.units == "ft":
+        if parcel.units in FOOT_UNITS:
+            mpu = m_per_unit(parcel.units)
             pob_note = (
-                f" (having coordinates E {m_to_ft(e):,.2f}', "
-                f"N {m_to_ft(n):,.2f}')"
+                f" (having coordinates E {e / mpu:,.2f}', "
+                f"N {n / mpu:,.2f}')"
             )
         else:
             pob_note = f" (E {e:,.3f}, N {n:,.3f})"

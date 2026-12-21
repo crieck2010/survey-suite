@@ -97,3 +97,15 @@ def convert_linear(
     dec_val = Decimal(exact_result.numerator) / Decimal(exact_result.denominator)
     quant = Decimal(10) ** (-decimal_places)
     return str(dec_val.quantize(quant))
+
+
+def adapt_legacy_unit(unit: str | None, *, phase: str = "F1") -> str:
+    """Explicit legacy adapter mapping `"ftUS"` to canonical `"sft"` (Decision D29).
+
+    Bare `"ft"` and any other ambiguous or unknown unit string are still
+    rejected with `SurveyInputError(code="UNIT_TAG_REQUIRED")`. Canonical
+    tokens (`"ift"`, `"sft"`, `"m"`) pass through unchanged.
+    """
+    if isinstance(unit, str) and unit.strip().lower() == "ftus":
+        return "sft"
+    return validate_linear_unit(unit, phase=phase)

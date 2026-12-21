@@ -349,7 +349,7 @@ def validate_style(style_dict: Dict[str, Any]) -> List[str]:
                 pass
 
 
-def parcel_template(point_names: List[str], units: str = "ft") -> Dict[str, Any]:
+def parcel_template(point_names: List[str], units: str = "ift") -> Dict[str, Any]:
     """A closed straight-leg parcel through the given points, in order."""
     segs = [{"from": a, "to": b}
             for a, b in zip(point_names, point_names[1:] + point_names[:1])]
