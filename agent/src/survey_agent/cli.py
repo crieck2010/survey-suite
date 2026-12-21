@@ -12,6 +12,8 @@ from typing import Sequence
 from survey_agent import __version__
 from survey_agent.checklists import run_checklist_on_plat
 from survey_agent.control_reports import ingest_and_verify_control_reports
+from survey_agent.engine_runner import DEFAULT_TIMEOUT_SECONDS, run_f1_to_f4_pipeline
+from survey_agent.errors import SurveyError
 from survey_agent.eval_harness import run_eval
 from survey_agent.run_record import verify_run_record
 from survey_agent.watcher import run_watched_folder
@@ -69,6 +71,17 @@ def _build_parser() -> argparse.ArgumentParser:
     ctrl_p.add_argument("job_dir", type=Path, help="Path to job folder")
     ctrl_p.add_argument("--run-id", default="00000000-0000-4000-8000-0000000000d1")
 
+    run_p = sub.add_parser(
+        "run",
+        help="Run F1-F4 isolated subprocess orchestration on a schema_version 2 .sproj.",
+    )
+    run_p.add_argument("sproj", type=Path, help="Path to schema_version 2 .sproj manifest")
+    run_p.add_argument("--raw-csv", type=Path, default=None, help="Optional raw Emlid CSV to ingest")
+    run_p.add_argument("--opus-report", type=Path, default=None, help="Optional OPUS text report to parse")
+    run_p.add_argument("--run-id", default=None, help="Optional explicit run UUID")
+    run_p.add_argument("--operator-id", default="operator")
+    run_p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_SECONDS)
+
     return parser
 
 
@@ -113,6 +126,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps(out, sort_keys=True))
         return 0 if out["status"] in ("DISABLED", "COMPLETE") else 2
+
+    if args.command == "run":
+        try:
+            out = run_f1_to_f4_pipeline(
+                args.sproj,
+                raw_csv_path=args.raw_csv,
+                opus_report_path=args.opus_report,
+                run_id=args.run_id,
+                operator_id=args.operator_id,
+                timeout_seconds=args.timeout,
+            )
+        except SurveyError as exc:
+            print(json.dumps({"status": "FAIL", **exc.to_dict()}, sort_keys=True))
+            return 2
+        print(json.dumps(out, sort_keys=True))
+        return 0
 
     if args.command == "ingest-control":
         out = ingest_and_verify_control_reports(args.job_dir, run_id=args.run_id)

@@ -52,21 +52,6 @@ def _cmd_import(args: argparse.Namespace) -> int:
     )
     write_job(project, args.output)
     summary = job_summary(project)
-    print(f"project : {summary['name']}")
-    print(f"crs     : {summary['crs'] or '(not recorded)'}")
-    print(f"bases   : {summary['n_base_stations']}  "
-          f"sessions: {summary['n_sessions']}  points: {summary['n_points']}")
-    print(f"solutions: " + ", ".join(
-        f"{k}={v}" for k, v in sorted(summary["solutions"].items())))
-    print(f"wrote   : {args.output}")
-    for note in crs_notes:
-        print(f"crs note: {note}")
-    for warning in crs_warnings:
-        # Datum-shift / area-of-use warnings from survey-crs are surfaced
-        # here in the import report, never buried in the job file alone.
-        print(f"crs warning: {warning}")
-    for issue in issues:
-        print(str(issue), file=sys.stderr if issue.severity == "error" else sys.stdout)
     n_err = sum(1 for i in issues if i.severity == "error")
     n_warn = sum(1 for i in issues if i.severity == "warning")
     if args.json:
@@ -86,6 +71,21 @@ def _cmd_import(args: argparse.Namespace) -> int:
         json.dump(payload, sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 1 if has_errors(issues) else 0
+    print(f"project : {summary['name']}")
+    print(f"crs     : {summary['crs'] or '(not recorded)'}")
+    print(f"bases   : {summary['n_base_stations']}  "
+          f"sessions: {summary['n_sessions']}  points: {summary['n_points']}")
+    print(f"solutions: " + ", ".join(
+        f"{k}={v}" for k, v in sorted(summary["solutions"].items())))
+    print(f"wrote   : {args.output}")
+    for note in crs_notes:
+        print(f"crs note: {note}")
+    for warning in crs_warnings:
+        # Datum-shift / area-of-use warnings from survey-crs are surfaced
+        # here in the import report, never buried in the job file alone.
+        print(f"crs warning: {warning}")
+    for issue in issues:
+        print(str(issue), file=sys.stderr if issue.severity == "error" else sys.stdout)
     print(f"validation: {n_err} error(s), {n_warn} warning(s)")
     return 1 if has_errors(issues) else 0
 
