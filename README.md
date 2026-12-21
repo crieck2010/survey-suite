@@ -125,10 +125,21 @@ usable on its own. This repo adds the product layer:
   queue, legal research assist, and watched-folder mode, and enforces
   the seven hard-constraint gates from the spec. Pure Python, UI-free by
   enforced rule (gate G7), with its own test suite (52 tests) running as
-  a separate CI job. It is not yet wired into the desktop app: the F1-F6
-  subprocess wiring is deferred follow-on work, and the Windows
-  packaging does not include it yet. Its own README inside `agent/`
-  carries Reliance Notice v1.
+  a separate CI job. Its own README inside `agent/` carries Reliance
+  Notice v1.
+
+  **Wiring status (2026-12-21):** the F1-F6 subprocess wiring that
+  connects the agent layer to the engines is specified in wiring spec
+  v0.3.0 (approved). W1 (wiring prerequisites) is merged to master
+  (PR #2). W2 (agent run, F1-F4), W3 (F5-F6 verdict), and the P311
+  Python 3.11 compatibility fix are verified and pushed on their
+  feature branches, held for the owner's merge review. The next step
+  is the end-to-end demo on the packaged Windows build. The Windows
+  packaging does not include the agent layer yet.
+
+  **Design rule:** the agent never resolves boundary discrepancies and
+  never overrides the validity gate. It assembles the review package;
+  a licensed surveyor reviews it and stamps.
 
 ## FAQ
 
