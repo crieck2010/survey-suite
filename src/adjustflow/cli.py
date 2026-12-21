@@ -46,8 +46,7 @@ def _validity_checks(data: report_mod.ReportData) -> dict:
             redund_ok &= ok
             redund_detail.append(
                 f"RTK: {n_occ} occupations / {n_pt} points "
-                f"({'redundant' if ok else 'no redundancy -- single '
-                  'occupations cannot be checked'})")
+                f"({'redundant' if ok else 'no redundancy -- single occupations cannot be checked'})")
     for tag, res in (("level net", data.levelnet), ("traverse", data.traverse)):
         if res is not None:
             ok = res.dof > 0
