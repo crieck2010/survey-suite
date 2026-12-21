@@ -24,9 +24,20 @@ from ._peers import require_cogo
 FORMAT = "survey-drafting/parcel"
 SCHEMA_VERSION = 1
 
-# US survey foot, exact by definition.
+# Exact linear unit definitions per NIST/NOAA (85 FR 62698).
 M_PER_FT = 1200.0 / 3937.0
+M_PER_SFT = 1200.0 / 3937.0
+M_PER_IFT = 0.3048
+FOOT_UNITS = ("ft", "ift", "sft")
 SQFT_PER_ACRE = 43560.0
+
+
+def m_per_unit(units: str) -> float:
+    if units == "ift":
+        return M_PER_IFT
+    if units in ("ft", "sft"):
+        return M_PER_SFT
+    return 1.0
 
 
 class ParcelError(ValueError):
@@ -74,15 +85,16 @@ class ResolvedParcel:
     perimeter_m: float
 
     def area_label(self) -> str:
-        if self.units == "ft":
-            sqft = self.area_m2 / (M_PER_FT ** 2)
+        if self.units in FOOT_UNITS:
+            mpu = m_per_unit(self.units)
+            sqft = self.area_m2 / (mpu ** 2)
             return f"{sqft:,.2f} sq ft ({sqft / SQFT_PER_ACRE:,.4f} acres)"
         ha = self.area_m2 / 10_000.0
         return f"{self.area_m2:,.2f} sq m ({ha:.4f} ha)"
 
     def distance_label(self, distance_m: float) -> str:
-        if self.units == "ft":
-            return f"{m_to_ft(distance_m):,.2f}'"
+        if self.units in FOOT_UNITS:
+            return f"{distance_m / m_per_unit(self.units):,.2f}'"
         return f"{distance_m:,.3f} m"
 
 
@@ -113,8 +125,8 @@ def format_bearing(azimuth_deg: float) -> str:
 
 
 def format_distance(distance_m: float, units: str) -> str:
-    if units == "ft":
-        return f"{m_to_ft(distance_m):,.2f}'"
+    if units in FOOT_UNITS:
+        return f"{distance_m / m_per_unit(units):,.2f}'"
     return f"{distance_m:,.3f} m"
 
 
@@ -140,8 +152,10 @@ def load_parcel(path: str) -> dict:
             f"({SCHEMA_VERSION}); upgrade survey-drafting"
         )
     units = raw.get("units", "ft")
-    if units not in ("ft", "m"):
-        raise ParcelError(f"{path}: units must be 'ft' or 'm', got {units!r}")
+    if units not in ("ft", "ift", "sft", "m"):
+        raise ParcelError(
+            f"{path}: units must be 'ift', 'sft', 'm', or legacy 'ft', got {units!r}"
+        )
     segments = raw.get("segments")
     if not segments or not isinstance(segments, list):
         raise ParcelError(f"{path}: 'segments' must be a non-empty list")
@@ -189,7 +203,7 @@ def resolve_parcel(parcel: dict, points: Dict[str, object],
     cogo = require_cogo()
     name = str(parcel.get("name", "Untitled parcel"))
     units = parcel.get("units", "ft")
-    to_m = ft_to_m if units == "ft" else (lambda v: v)
+    to_m = (lambda v, _mpu=m_per_unit(units): v * _mpu) if units in FOOT_UNITS else (lambda v: v)
 
     legs: List[Leg] = []
     ordered_xy: List[tuple] = []

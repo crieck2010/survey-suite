@@ -86,7 +86,11 @@ def test_compose_plat_pdf(tmp_path):
     _parse_xref(data)
     # title strip content made it into the page stream
     assert b"BOUNDARY SURVEY" in data
-    assert b"PROFESSIONAL LAND SURVEYOR" in data
+    # Hard Constraint 6 / D25: unapproved draft stays watermarked with no seal.
+    assert b"DRAFT - UNREVIEWED" in data
+    assert b"PROFESSIONAL LAND SURVEYOR" not in data
+    assert manifest["watermark"] == "DRAFT - UNREVIEWED"
+    assert manifest["seal_applied"] is False
     assert b"LINE TABLE" in data
     # report appendix embedded as text pages
     assert b"ADJUSTMENT REPORT \\(appendix\\)" in data

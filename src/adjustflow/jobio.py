@@ -20,6 +20,7 @@ import hashlib
 import json
 from typing import Any, Dict, List, Optional
 
+from . import __version__
 from ._peers import require_field
 
 
@@ -47,7 +48,7 @@ def read_job_file(path: str):
 
 
 def package_versions() -> Dict[str, str]:
-    versions = {"survey-adjust-workflow": "0.1.0"}
+    versions = {"survey-adjust-workflow": __version__}
     try:
         versions["survey-adjust"] = require_adjust_version()
     except ImportError:
@@ -78,7 +79,7 @@ def write_sadj(path: str, *, job_path: str, weights_path: Optional[str],
     doc = {
         "format": FORMAT,
         "schema_version": SCHEMA_VERSION,
-        "generator": "survey-adjust-workflow 0.1.0",
+        "generator": f"survey-adjust-workflow {__version__}",
         "source_job": {"path": job_path,
                        "sha256": sha256_file(job_path)},
         "weights": {"path": weights_path,
@@ -119,7 +120,7 @@ def write_adjusted_job_revision(project: Any, rtk_points: Dict[str, Any],
             if adj.get("elevation") is not None:
                 pt["elevation"] = adj["elevation"]
             meta = pt.setdefault("meta", {})
-            meta["adjusted_by"] = "survey-adjust-workflow 0.1.0 (rtk weighted mean)"
+            meta["adjusted_by"] = f"survey-adjust-workflow {__version__} (rtk weighted mean)"
             meta["adjusted_sigma_e_m"] = adj["sigma_e"]
             meta["adjusted_sigma_n_m"] = adj["sigma_n"]
             if adj.get("sigma_u") is not None:

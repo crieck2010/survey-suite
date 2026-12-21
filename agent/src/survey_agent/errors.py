@@ -33,6 +33,8 @@ ERROR_CODE_REGISTRY: dict[str, tuple[str, ...]] = {
     ),
     "SurveyCRSError": (
         "VERTICAL_DATUM_INCONSISTENT",
+        "CRS_MISMATCH",
+        "BASEMAP_CRS_MISMATCH",
     ),
     "SurveyGateError": (
         "ADJUSTMENT_NOT_VALID",
@@ -42,6 +44,8 @@ ERROR_CODE_REGISTRY: dict[str, tuple[str, ...]] = {
         "MODEL_FILE_UNREADABLE",
         "RUN_RECORD_LOCKED",
         "ARTIFACT_STALE",
+        "ENGINE_TIMEOUT",
+        "ENGINE_NONZERO_EXIT",
     ),
     "SurveyComputationError": (
         "SINGULAR_MATRIX",

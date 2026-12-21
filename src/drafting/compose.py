@@ -32,11 +32,87 @@ from .sadj import DraftRefused, check_validity, read_sadj
 from .geometry import load_parcel, resolve_parcel
 from .layers import Layer, WorldFileRaster, build_layers
 from .layout import (
-    SHEETS, draw_legend, draw_north_arrow, draw_scale_bar,
-    draw_symbol, draw_title_strip, parse_scale, Viewport,
+    SHEETS, draw_draft_watermark, draw_legend, draw_north_arrow,
+    draw_scale_bar, draw_symbol, draw_title_strip, parse_scale, Viewport,
 )
 from .pdf import PDFDocument
 from .styles import Style
+
+DRAFT_WATERMARK = "DRAFT - UNREVIEWED"
+APPROVAL_METHOD_OPTION_A = "local_os_user_hash_bound"
+VALID_SEAL_DISPOSITIONS = frozenset({"APPROVED", "APPROVED_WITH_EXCEPTIONS"})
+
+
+class SealRefused(Exception):
+    """Raised when sealing is requested without a valid F8 approval record.
+
+    Hard Constraint 6 / Decision D25: no valid hash-bound
+    ``audit/f8_approval.json`` means the seal never renders and drafts remain
+    watermarked ``DRAFT - UNREVIEWED``.
+    """
+
+    def __init__(self, reason: str):
+        self.code = "SEAL_WITHOUT_APPROVAL"
+        self.reason = reason
+        super().__init__(f"{self.code}: {reason}")
+
+
+def validate_f8_approval(
+    approval_path: str,
+    *,
+    reviewed_pdf_path: Optional[str] = None,
+    run_record_head_hash: Optional[str] = None,
+) -> dict:
+    """Validate ``audit/f8_approval.json`` under D13 Option A.
+
+    Returns the parsed approval dict with ``_approval_sha256`` attached.
+    Raises :class:`SealRefused` on any missing, malformed, rejected, or
+    hash-mismatched approval record.
+    """
+    if not approval_path or not os.path.isfile(approval_path):
+        raise SealRefused("missing audit/f8_approval.json approval record")
+    try:
+        with open(approval_path, "r", encoding="utf-8") as fh:
+            raw = fh.read()
+        approval = json.loads(raw)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SealRefused(f"cannot read approval record as JSON: {exc}") from exc
+    if not isinstance(approval, dict):
+        raise SealRefused("approval record must be a JSON object")
+    method = approval.get("attestation_method")
+    if method != APPROVAL_METHOD_OPTION_A:
+        raise SealRefused(
+            f"unsupported attestation_method {method!r}; "
+            f"expected {APPROVAL_METHOD_OPTION_A!r}"
+        )
+    disposition = approval.get("disposition")
+    if disposition not in VALID_SEAL_DISPOSITIONS:
+        raise SealRefused(
+            f"disposition {disposition!r} does not authorize sealing"
+        )
+    bound_pdf_sha = approval.get("reviewed_pdf_sha256")
+    if not isinstance(bound_pdf_sha, str) or len(bound_pdf_sha) != 64:
+        raise SealRefused("missing or invalid reviewed_pdf_sha256")
+    bound_head = approval.get("run_record_head_hash")
+    if not isinstance(bound_head, str) or not bound_head:
+        raise SealRefused("missing run_record_head_hash")
+    if reviewed_pdf_path is not None:
+        if not os.path.isfile(reviewed_pdf_path):
+            raise SealRefused(
+                f"reviewed draft PDF missing for hash check: {reviewed_pdf_path}"
+            )
+        actual_pdf_sha = sha256_file(reviewed_pdf_path)
+        if actual_pdf_sha != bound_pdf_sha.lower():
+            raise SealRefused(
+                "reviewed draft PDF SHA-256 does not match approval record"
+            )
+    if run_record_head_hash is not None and run_record_head_hash != bound_head:
+        raise SealRefused(
+            "run record head hash does not match approval record"
+        )
+    result = dict(approval)
+    result["_approval_sha256"] = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    return result
 
 
 def sha256_file(path: str) -> str:
@@ -157,9 +233,24 @@ def compose_deliverable(sadj_path: str, parcel_path: str, style: Style,
     if kind not in ("plat", "plan", "map"):
         raise ValueError(f"kind must be plat|plan|map, got {kind!r}")
 
-    # 1. Validity gate.
+    # 1. Validity gate (absolute, zero override).
     doc = read_sadj(sadj_path)
     check_validity(doc)  # raises DraftRefused naming failed criteria
+
+    # 1b. Seal / approval gate (Hard Constraint 6 / D25).
+    approval_path = opts.get("approval_path")
+    require_seal = bool(opts.get("require_seal", False))
+    approval = None
+    if approval_path is not None:
+        approval = validate_f8_approval(
+            approval_path,
+            reviewed_pdf_path=opts.get("reviewed_pdf_path"),
+            run_record_head_hash=opts.get("run_record_head_hash"),
+        )
+    elif require_seal:
+        raise SealRefused("seal required but no approval_path supplied")
+    seal_applied = (kind == "plat") and (approval is not None)
+    watermark = None if approval is not None else DRAFT_WATERMARK
 
     # 2. Parcel resolved against the adjusted coordinates.
     parcel_spec = load_parcel(parcel_path)
@@ -239,7 +330,9 @@ def compose_deliverable(sadj_path: str, parcel_path: str, style: Style,
     info["scale_label"] = vp.scale_label()
     draw_title_strip(c, strip_x0, margin, strip_w, sh - 2 * margin,
                      info, parcel, doc, style, units,
-                     seal=(kind == "plat"), tables=(kind != "map"))
+                     seal=seal_applied, tables=(kind != "map"))
+    if watermark is not None:
+        draw_draft_watermark(c, sw, sh, text=watermark)
 
     # 6. Appendices: the justification report travels with the plat.
     report_path = None
@@ -289,6 +382,12 @@ def compose_deliverable(sadj_path: str, parcel_path: str, style: Style,
                             "sha256": hashlib.sha256(pdf_bytes).hexdigest(),
                             "bytes": len(pdf_bytes)}},
         "validity": doc.validity.get("valid"),
+        "status": "FINAL - SEALED" if seal_applied else (
+            "APPROVED" if approval is not None else DRAFT_WATERMARK
+        ),
+        "watermark": watermark,
+        "seal_applied": seal_applied,
+        "approval_sha256": approval["_approval_sha256"] if approval else None,
         "sheet": sheet,
         "scale": vp.scale_label(),
         "units": units,

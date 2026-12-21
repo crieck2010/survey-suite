@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import sys
 
 from . import __version__
@@ -68,6 +69,23 @@ def _cmd_import(args: argparse.Namespace) -> int:
         print(str(issue), file=sys.stderr if issue.severity == "error" else sys.stdout)
     n_err = sum(1 for i in issues if i.severity == "error")
     n_warn = sum(1 for i in issues if i.severity == "warning")
+    if args.json:
+        payload = {
+            "engine": "field",
+            "version": __version__,
+            "command": "import",
+            "output": args.output,
+            "summary": summary,
+            "crs_notes": crs_notes,
+            "crs_warnings": crs_warnings,
+            "issues": [str(i) for i in issues],
+            "errors": n_err,
+            "warnings": n_warn,
+            "status": "ERROR" if has_errors(issues) else "OK",
+        }
+        json.dump(payload, sys.stdout, indent=2)
+        sys.stdout.write("\n")
+        return 1 if has_errors(issues) else 0
     print(f"validation: {n_err} error(s), {n_warn} warning(s)")
     return 1 if has_errors(issues) else 0
 
@@ -79,6 +97,19 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     summary = job_summary(project)
+    if args.json:
+        payload = {
+            "engine": "field",
+            "version": __version__,
+            "command": "inspect",
+            "summary": summary,
+            "source_files": list(project.source_files),
+            "crs_provenance": project.crs_provenance,
+            "issues": [str(i) for i in validate_project(project)] if args.issues else [],
+        }
+        json.dump(payload, sys.stdout, indent=2)
+        sys.stdout.write("\n")
+        return 0
     print(f"project : {summary['name']}")
     print(f"crs     : {summary['crs'] or '(not recorded)'}")
     print(f"source  : {', '.join(project.source_files) or '(unknown)'}")
@@ -154,7 +185,15 @@ def _cmd_export(args: argparse.Namespace) -> int:
                         p.antenna_height_m, p.pdop, p.baseline_m,
                         p.averaging_start, p.averaging_end, p.samples,
                     ])
-    print(f"wrote: {args.output}")
+    if args.json:
+        json.dump(
+            {"engine": "field", "version": __version__, "command": "export",
+             "output": args.output, "format": args.format, "status": "OK"},
+            sys.stdout, indent=2,
+        )
+        sys.stdout.write("\n")
+    else:
+        print(f"wrote: {args.output}")
     return 0
 
 
@@ -184,18 +223,21 @@ def build_parser() -> argparse.ArgumentParser:
                                "survey-crs package (pip install survey-crs). Projected-CS "
                                "exports are only accepted when they already match the target; "
                                "a different projected CRS is refused, never silently mixed.")
+    p_import.add_argument("--json", action="store_true", help="emit pure JSON to stdout")
     p_import.set_defaults(func=_cmd_import)
 
     p_inspect = sub.add_parser("inspect", help="summarise a job file")
     p_inspect.add_argument("job", help=".sfield.json job file")
     p_inspect.add_argument("--issues", action="store_true",
                            help="also print the validation report")
+    p_inspect.add_argument("--json", action="store_true", help="emit pure JSON to stdout")
     p_inspect.set_defaults(func=_cmd_inspect)
 
     p_export = sub.add_parser("export", help="export a job file to CSV or canonical JSON")
     p_export.add_argument("job", help=".sfield.json job file")
     p_export.add_argument("-o", "--output", required=True, help="output file")
     p_export.add_argument("--format", choices=["csv", "json"], default="csv")
+    p_export.add_argument("--json", action="store_true", help="emit pure JSON to stdout")
     p_export.set_defaults(func=_cmd_export)
 
     return parser
